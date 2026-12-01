@@ -1,26 +1,24 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <TargetFramework>net8.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <IsPackable>false</IsPackable>
-    <UseWinUI>true</UseWinUI>
-    <Platforms>x64</Platforms>
-    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.5.240627000" />
-    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.22621.756" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
     <PackageReference Include="xunit" Version="2.9.2" />
     <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" />
   </ItemGroup>
 
+  <!-- Pure MVVM/Models/Api-Quellen direkt einbinden (kein WinUI/WinRT, kein RID). -->
   <ItemGroup>
-    <ProjectReference Include="..\ArenaAIAgent.Windows\ArenaAIAgent.Windows.csproj" />
+    <Compile Include="..\ArenaAIAgent.Windows\ViewModels\*.cs" />
+    <Compile Include="..\ArenaAIAgent.Windows\Models\*.cs" />
+    <Compile Include="..\ArenaAIAgent.Windows\Services\Api\*.cs" />
   </ItemGroup>
 
 </Project>
