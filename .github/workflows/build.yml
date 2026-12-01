@@ -63,7 +63,7 @@ jobs:
           dotnet-version: '8.0.x'
       - name: Install WinApp CLI
         run: dotnet tool install --global winapp
-      - name: Generate test certificate (D6: test signing now)
+      - name: "Generate test certificate (D6: test signing now)"
         run: winapp cert generate --output windows/ArenaAIAgent.Windows/test-signing.pfx
       - name: Restore + Build (with MSIX packaging)
         run: |

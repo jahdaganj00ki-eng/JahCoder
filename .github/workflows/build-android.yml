@@ -74,7 +74,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - name: Decode keystore (D6: echte Signierung via Secrets, sonst Debug)
+      - name: "Decode keystore (D6: echte Signierung via Secrets, sonst Debug)"
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: |
