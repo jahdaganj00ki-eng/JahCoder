@@ -17,7 +17,7 @@ import com.arenaai.agent.ui.components.PrimaryButton
 fun AuthScreen(loginUrl: String = "https://arena.ai/login") {
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.padding(24.dp)) {
-            PrimaryButton("Log in") {}
+            PrimaryButton("Log in", onClick = {})
             OutlineButton("Sign up for free")
         }
         AndroidView(

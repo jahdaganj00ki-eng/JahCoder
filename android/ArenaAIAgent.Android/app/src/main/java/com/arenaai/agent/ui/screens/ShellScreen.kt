@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberDrawerState
 import androidx.compose.material3.DrawerValue
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalDrawerSheet
 import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.Scaffold
@@ -26,6 +27,7 @@ import com.arenaai.agent.ui.theme.ArenaColors
 import kotlinx.coroutines.launch
 
 /// App-Shell (SPEC §5.4): Scaffold + ModalNavigationDrawer (Mobile-Drawer).
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ShellScreen(vm: ShellViewModel) {
     val state by vm.state.collectAsState()

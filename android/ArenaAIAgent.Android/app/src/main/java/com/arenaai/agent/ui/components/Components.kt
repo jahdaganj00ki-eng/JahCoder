@@ -75,9 +75,11 @@ fun OutlineButton(text: String, onClick: () -> Unit = {}) {
     Button(onClick = onClick, colors = outlineBtn()) { Text(text) }
 }
 
+@Composable
 private fun primaryBtn() = ButtonDefaults.buttonColors(
     containerColor = ArenaColors.Primary, contentColor = ArenaColors.PrimaryForeground,
 )
+@Composable
 private fun outlineBtn() = ButtonDefaults.buttonColors(
     containerColor = Color.Transparent, contentColor = ArenaColors.Foreground,
 )

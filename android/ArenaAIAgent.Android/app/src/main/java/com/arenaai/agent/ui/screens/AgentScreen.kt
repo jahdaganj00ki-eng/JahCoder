@@ -63,11 +63,11 @@ fun AgentScreen(vm: AgentViewModel = AgentViewModel()) {
             OutlineButton(state.selectedModel) {}
             OutlineButton("Add files and connections") {}
         }
-        PrimaryButton("Send") { vm.send() }
+        PrimaryButton("Send", onClick = { vm.send() })
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlineButton("Log in") {}
-            PrimaryButton("Sign up for free") {}
+            PrimaryButton("Sign up for free", onClick = {})
         }
     }
 }
