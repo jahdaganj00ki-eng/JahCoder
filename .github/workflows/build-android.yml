@@ -3,6 +3,7 @@ name: build-android
 on:
   push:
     branches: [ main ]
+    tags: [ 'v*' ]
   pull_request:
     branches: [ main ]
   workflow_dispatch:
@@ -10,6 +11,9 @@ on:
 concurrency:
   group: android-${{ github.ref }}
   cancel-in-progress: true
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -109,3 +113,29 @@ jobs:
             android/ArenaAIAgent.Android/app/build/outputs/apk/release/*.apk
             android/ArenaAIAgent.Android/app/build/outputs/bundle/release/*.aab
           if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    needs: [ build, test, package ]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: android-packages
+          path: dist
+      - name: Create release (prerelease per build, stable on tags)
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            TAG="${GITHUB_REF#refs/tags/}"; PREREL=""
+          else
+            TAG="ci-${GITHUB_RUN_ID}"; PREREL="--prerelease"
+          fi
+          gh release create "$TAG" dist/apk/release/*.apk dist/bundle/release/*.aab $PREREL \
+            --title "ArenaAIAgent Android $TAG" \
+            --notes "Automatischer Android-Build $TAG (commit ${GITHUB_SHA:0:7})" \
+            || echo "Release $TAG existiert bereits"

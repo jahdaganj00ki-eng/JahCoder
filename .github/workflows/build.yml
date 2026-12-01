@@ -3,6 +3,7 @@ name: build-windows
 on:
   push:
     branches: [ main ]
+    tags: [ 'v*' ]
   pull_request:
     branches: [ main ]
   workflow_dispatch:
@@ -10,6 +11,9 @@ on:
 concurrency:
   group: windows-${{ github.ref }}
   cancel-in-progress: true
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -27,9 +31,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: windows-build-output
-          path: |
-            windows/ArenaAIAgent.Windows/bin/Release/**
-            windows/ArenaAIAgent.Windows/obj/Release/**
+          path: windows/ArenaAIAgent.Windows/bin/Release/**
           if-no-files-found: ignore
 
   test:
@@ -53,7 +55,7 @@ jobs:
           if-no-files-found: ignore
 
   package:
-    name: Package (MSIX, test-signed)
+    name: Package (portable exe + installer + MSIX)
     runs-on: windows-latest
     needs: test
     steps:
@@ -61,7 +63,7 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
-      - name: "Generate test certificate (D6: test signing now)"
+      - name: "Generate test certificate (D6)"
         shell: pwsh
         run: |
           $cert = New-SelfSignedCertificate -Type Custom -Subject "CN=ArenaAIAgent" -CertStoreLocation "Cert:\CurrentUser\My" -KeyExportPolicy Exportable -KeySpec Signature -KeyUsage DigitalSignature -HashAlgorithm SHA256
@@ -71,21 +73,78 @@ jobs:
         run: |
           dotnet restore windows/ArenaAIAgent.Windows/ArenaAIAgent.Windows.csproj
           dotnet build windows/ArenaAIAgent.Windows/ArenaAIAgent.Windows.csproj -c Release -p:Platform=x64 -p:RuntimeIdentifier=win-x64 -p:GenerateAppxPackageOnBuild=true -p:AppxBundle=Never -p:AppxPackage=true --no-restore
+      - name: Publish (unpackaged, self-contained portable exe)
+        shell: pwsh
+        run: dotnet publish windows/ArenaAIAgent.Windows/ArenaAIAgent.Windows.csproj -c Release -p:Platform=x64 -p:RuntimeIdentifier=win-x64 -p:WindowsPackageType=None -p:SelfContained=true -o windows/ArenaAIAgent.Windows/publish/win-x64
+      - name: Install Inno Setup
+        shell: pwsh
+        run: |
+          winget install --id JRSoftware.InnoSetup -e --accept-package-agreements --accept-source-agreements --silent
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { throw "ISCC.exe nicht gefunden." }
+          Add-Content $env:GITHUB_ENV "ISCC_PATH=$iscc"
+      - name: Build installer (Inno Setup)
+        shell: pwsh
+        run: |
+          & "$env:ISCC_PATH" windows\ArenaAIAgent.Windows\installer\ArenaAIAgent.iss
+          if (-not (Test-Path windows\ArenaAIAgent.Windows\installer-out\ArenaAIAgent-Setup.exe)) { throw "Installer nicht erzeugt." }
       - name: Sign (test)
         shell: pwsh
         run: |
-          $msix = Get-ChildItem -Path windows/ArenaAIAgent.Windows -Recurse -Filter *.msix | Select-Object -First 1
-          if (-not $msix) { throw "Kein MSIX erzeugt." }
           $st = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin" -Recurse -Filter signtool.exe | Where-Object { $_.FullName -match '\\x64\\' } | Select-Object -First 1
           if (-not $st) { throw "signtool.exe nicht gefunden." }
-          & $st.FullName sign /fd SHA256 /f windows/ArenaAIAgent.Windows/test-signing.pfx /p arenaTest $msix.FullName
+          $pfx = "windows/ArenaAIAgent.Windows/test-signing.pfx"
+          & $st.FullName sign /fd SHA256 /f $pfx /p arenaTest "windows\ArenaAIAgent.Windows\publish\win-x64\ArenaAIAgent.Windows.exe"
+          & $st.FullName sign /fd SHA256 /f $pfx /p arenaTest "windows\ArenaAIAgent.Windows\installer-out\ArenaAIAgent-Setup.exe"
+          $msix = Get-ChildItem -Path windows/ArenaAIAgent.Windows -Recurse -Filter *.msix | Select-Object -First 1
+          if ($msix) { & $st.FullName sign /fd SHA256 /f $pfx /p arenaTest $msix.FullName }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-setup
+          path: windows/ArenaAIAgent.Windows/installer-out/ArenaAIAgent-Setup.exe
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-portable
+          path: windows/ArenaAIAgent.Windows/publish/win-x64/**
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: windows-msix
           path: windows/ArenaAIAgent.Windows/**/*.msix
           if-no-files-found: error
 
-  # Echte Release-Signierung (später, D6): nur wenn Secrets vorhanden.
-  # package-release:
-  #   if: ${{ secrets.WINDOWS_SIGNING_CERT != '' }}
-  #   secrets: inherit
+  release:
+    name: Publish GitHub Release
+    needs: [ build, test, package ]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-setup
+          path: dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-msix
+          path: dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-portable
+          path: dist/portable
+      - name: Create release (prerelease per build, stable on tags)
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            TAG="${GITHUB_REF#refs/tags/}"; PREREL=""
+          else
+            TAG="ci-${GITHUB_RUN_ID}"; PREREL="--prerelease"
+          fi
+          (cd dist/portable && zip -r ../ArenaAIAgent-Windows-x64.zip .)
+          gh release create "$TAG" dist/*.msix dist/*.exe dist/*.zip $PREREL \
+            --title "ArenaAIAgent $TAG" \
+            --notes "Automatischer Build $TAG (commit ${GITHUB_SHA:0:7})" \
+            || echo "Release $TAG existiert bereits"
