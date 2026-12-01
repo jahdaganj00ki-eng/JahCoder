@@ -13,15 +13,17 @@
 - Artefakt: `windows-test-results/.../windows-tests.trx`
 
 ## Package
-- Job `package`: ✓ (1m4s)
-- Signierung: D6 Test-Signing (Self-Signed-Cert + signtool)
-- Artefakt: `windows-msix/.../ArenaAIAgent.Windows_0.1.0.0_x64.msix`
-  (inkl. `Dependencies/Microsoft.WindowsAppRuntime.1.5.msix`)
+- Job `package`: ✓
+- Portable `.exe`: `dotnet publish` **self-contained** (`SelfContained=true` +
+  `WindowsAppSDKSelfContained=true`) → läuft **ohne** zusätzliche Abhängigkeiten
+  (D11). Verifiziert: `Microsoft.WindowsAppRuntime*.dll`, `Microsoft.UI.Xaml*.dll`,
+  .NET-Runtime im Ordner.
+- Installer: Inno Setup → `ArenaAIAgent-Setup.exe` (signiert, D6 Test-Signing).
+- Artefakte: `windows-setup` (Setup.exe), `windows-portable` (exe+DLLs), `windows-msix`.
 
-## Artefakt
-- Run: https://github.com/jahdaganj00ki-eng/JahCoder/actions/runs/46735205244
-- Download: `gh run download 46735205244`
-- Installations-Test (Verifikation): signiertes MSIX liegt vor.
+## Release (D9)
+- Prerelease `ci-<run_id>`: `ArenaAIAgent-Setup.exe` + `ArenaAIAgent-Windows-x64.zip`.
+- Run: https://github.com/jahdaganj00ki-eng/JahCoder/actions/runs/46745366995
 
 ## Evidence
 - SPEC §5.6, `evidence/screenshots/desktop_02_agent_1440.png`
