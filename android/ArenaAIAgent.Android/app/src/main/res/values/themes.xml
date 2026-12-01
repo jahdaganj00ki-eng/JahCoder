@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Basis-Theme; Compose malt die 1:1-Optik (SPEC §5.1 Tokens). -->
+    <style name="Theme.ArenaAIAgent" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#FCFAF8</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

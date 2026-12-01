@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="ArenaAIAgent.Windows.Views.AgentPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid Background="{StaticResource BackgroundBrush}">
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
+                    Width="640" Spacing="16">
+            <TextBlock Text="Experience the frontier" FontSize="32" FontWeight="SemiBold"
+                       HorizontalAlignment="Center" />
+            <TextBlock Text="Sign up for free to access the world's top AI models for chatting, coding, and creating, all in one place."
+                       TextWrapping="Wrap" TextAlignment="Center"
+                       Foreground="{StaticResource TextSecondaryBrush}" />
+
+            <!-- Suggestion-Chips (SPEC §5.4: 4 Chips, rounded-md, p-3) -->
+            <ItemsControl ItemsSource="{x:Bind ViewModel.SuggestionChips}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                        <Button Content="{x:Bind}" Style="{StaticResource SuggestionChipStyle}"
+                                Margin="0,2" HorizontalAlignment="Stretch" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- Agent / Model selectors + Prompt -->
+            <Border Style="{StaticResource CardPanel}">
+                <StackPanel Spacing="8">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Content="{x:Bind ViewModel.SelectedAgent, Mode=OneWay}"
+                                AutomationProperties.Name="Mode" />
+                        <Button Content="{x:Bind ViewModel.SelectedModel, Mode=OneWay}" />
+                        <Button Content="Add files and connections"
+                                AutomationProperties.Name="Add files and connections" />
+                    </StackPanel>
+                    <TextBox Text="{x:Bind ViewModel.Prompt, Mode=TwoWay}"
+                             PlaceholderText="Message Arena…" MinHeight="44"
+                             TextWrapping="Wrap" AcceptsReturn="True" />
+                    <Button Content="Send" Style="{StaticResource PrimaryButton}"
+                            Command="{x:Bind ViewModel.SendCommand}"
+                            IsEnabled="{x:Bind ViewModel.IsBusy, Mode=OneWay, Converter={StaticResource NegatedBool}}" />
+                </StackPanel>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                <Button Content="Log in" />
+                <Button Content="Sign up for free" Style="{StaticResource PrimaryButton}" />
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Page>

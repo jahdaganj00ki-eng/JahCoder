@@ -1,0 +1,741 @@
+{
+  "schema": "js-reverse-ops-fixture-provenance-v1",
+  "purpose": "Where every file under tests/fixtures comes from. scripts/trace_script_evidence.js reads it to grade what a test proves about a script: a test that runs a tool on 'real' output (built by the third-party tool named) is evidence; one that runs it on plain, synthetic or temporary files shows only that it runs.",
+  "kinds": {
+    "real": "output of a third-party tool; generator and version recorded",
+    "reimplemented": "rebuilt from a public algorithm by code in this repo — shaped like the real thing, not captured from it",
+    "plain": "hand-written source",
+    "synthetic": "hand-written imitation of a layout",
+    "config": "a build configuration, not an input"
+  },
+  "fixtures": {
+    "tests/fixtures/recover-string-table/legacy-layout.synthetic.js": {
+      "kind": "synthetic",
+      "note": "hand-written imitation of one layout; NOT evidence that any real obfuscator emits it"
+    },
+    "tests/fixtures/recover-string-table/obfuscator-0.27.4-plain-table.js": {
+      "kind": "real",
+      "generator": "javascript-obfuscator@0.27.4",
+      "built_from": "tests/fixtures/recover-string-table/source.js",
+      "config": "tests/fixtures/recover-string-table/obfuscator.config.plain-table.v0.json"
+    },
+    "tests/fixtures/recover-string-table/obfuscator-2.19.1-plain-table.js": {
+      "kind": "real",
+      "generator": "javascript-obfuscator@2.19.1",
+      "built_from": "tests/fixtures/recover-string-table/source.js",
+      "config": "tests/fixtures/recover-string-table/obfuscator.config.plain-table.json"
+    },
+    "tests/fixtures/recover-string-table/obfuscator-4.1.1-plain-table.js": {
+      "kind": "real",
+      "generator": "javascript-obfuscator@4.1.1",
+      "built_from": "tests/fixtures/recover-string-table/source.js",
+      "config": "tests/fixtures/recover-string-table/obfuscator.config.plain-table.json"
+    },
+    "tests/fixtures/recover-string-table/obfuscator-4.1.1-rc4-hardened.js": {
+      "kind": "real",
+      "generator": "javascript-obfuscator@4.1.1",
+      "built_from": "tests/fixtures/recover-string-table/source.js",
+      "config": "tests/fixtures/recover-string-table/obfuscator.config.rc4-hardened.json"
+    },
+    "tests/fixtures/recover-string-table/obfuscator-5.10.1-plain-table.js": {
+      "kind": "real",
+      "generator": "javascript-obfuscator@5.10.1",
+      "built_from": "tests/fixtures/recover-string-table/source.js",
+      "config": "tests/fixtures/recover-string-table/obfuscator.config.plain-table.json"
+    },
+    "tests/fixtures/recover-string-table/obfuscator-5.10.1-rc4-hardened.js": {
+      "kind": "real",
+      "generator": "javascript-obfuscator@5.10.1",
+      "built_from": "tests/fixtures/recover-string-table/source.js",
+      "config": "tests/fixtures/recover-string-table/obfuscator.config.rc4-hardened.json"
+    },
+    "tests/fixtures/recover-string-table/source.js": {
+      "kind": "plain",
+      "note": "hand-written source; the baseline every obfuscated sample of this directory was built from, or runs like"
+    },
+    "tests/fixtures/decode-string-array-runtime/obfuscator-0.27.4-plain-strings.js": {
+      "kind": "real",
+      "generator": "javascript-obfuscator@0.27.4",
+      "built_from": "tests/fixtures/decode-string-array-runtime/source.js",
+      "config": "tests/fixtures/decode-string-array-runtime/obfuscator.config.plain-table.json"
+    },
+    "tests/fixtures/decode-string-array-runtime/obfuscator-2.19.1-base64.js": {
+      "kind": "real",
+      "generator": "javascript-obfuscator@2.19.1",
+      "built_from": "tests/fixtures/decode-string-array-runtime/source.js",
+      "config": "tests/fixtures/decode-string-array-runtime/obfuscator.config.base64.json"
+    },
+    "tests/fixtures/decode-string-array-runtime/obfuscator-2.19.1-plain-strings.js": {
+      "kind": "real",
+      "generator": "javascript-obfuscator@2.19.1",
+      "built_from": "tests/fixtures/decode-string-array-runtime/source.js",
+      "config": "tests/fixtures/decode-string-array-runtime/obfuscator.config.plain-table.json"
+    },
+    "tests/fixtures/decode-string-array-runtime/obfuscator-2.19.1-rc4.js": {
+      "kind": "real",
+      "generator": "javascript-obfuscator@2.19.1",
+      "built_from": "tests/fixtures/decode-string-array-runtime/source.js",
+      "config": "tests/fixtures/decode-string-array-runtime/obfuscator.config.rc4-hardened.json"
+    },
+    "tests/fixtures/decode-string-array-runtime/obfuscator-4.1.1-base64.js": {
+      "kind": "real",
+      "generator": "javascript-obfuscator@4.1.1",
+      "built_from": "tests/fixtures/decode-string-array-runtime/source.js",
+      "config": "tests/fixtures/decode-string-array-runtime/obfuscator.config.base64.json"
+    },
+    "tests/fixtures/decode-string-array-runtime/obfuscator-4.1.1-plain-strings.js": {
+      "kind": "real",
+      "generator": "javascript-obfuscator@4.1.1",
+      "built_from": "tests/fixtures/decode-string-array-runtime/source.js",
+      "config": "tests/fixtures/decode-string-array-runtime/obfuscator.config.plain-table.json"
+    },
+    "tests/fixtures/decode-string-array-runtime/obfuscator-5.10.1-base64.js": {
+      "kind": "real",
+      "generator": "javascript-obfuscator@5.10.1",
+      "built_from": "tests/fixtures/decode-string-array-runtime/source.js",
+      "config": "tests/fixtures/decode-string-array-runtime/obfuscator.config.base64.json"
+    },
+    "tests/fixtures/decode-string-array-runtime/obfuscator-5.10.1-plain-strings.js": {
+      "kind": "real",
+      "generator": "javascript-obfuscator@5.10.1",
+      "built_from": "tests/fixtures/decode-string-array-runtime/source.js",
+      "config": "tests/fixtures/decode-string-array-runtime/obfuscator.config.plain-table.json"
+    },
+    "tests/fixtures/decode-string-array-runtime/obfuscator-5.10.1-rc4.js": {
+      "kind": "real",
+      "generator": "javascript-obfuscator@5.10.1",
+      "built_from": "tests/fixtures/decode-string-array-runtime/source.js",
+      "config": "tests/fixtures/decode-string-array-runtime/obfuscator.config.rc4-hardened.json"
+    },
+    "tests/fixtures/decode-string-array-runtime/source.js": {
+      "kind": "plain",
+      "note": "hand-written source; the baseline every obfuscated sample of this directory was built from, or runs like"
+    },
+    "tests/fixtures/static-toolchain/browserify-17.js": {
+      "kind": "real",
+      "generator": "browserify@17.0.1",
+      "built_from": "tests/fixtures/static-toolchain/src/entry.js",
+      "command": "browserify src/entry.js"
+    },
+    "tests/fixtures/static-toolchain/packer-62.js": {
+      "kind": "reimplemented",
+      "generator": "tests/helpers/packer.js (the classic P.A.C.K.E.R algorithm reimplemented; not a capture from a site)",
+      "built_from": "tests/fixtures/static-toolchain/src/lib.js"
+    },
+    "tests/fixtures/static-toolchain/terser-5.minified.js": {
+      "kind": "real",
+      "generator": "terser@5.51.4",
+      "built_from": "tests/fixtures/static-toolchain/src/lib.js",
+      "options": "-c -m"
+    },
+    "tests/fixtures/static-toolchain/webpack-5.development.js": {
+      "kind": "real",
+      "generator": "webpack@5.113.0 + webpack-cli@7.3.1",
+      "built_from": "tests/fixtures/static-toolchain/src",
+      "config": "tests/fixtures/static-toolchain/webpack.commonjs.config.js",
+      "options": "mode: development"
+    },
+    "tests/fixtures/static-toolchain/webpack-5.esm.js": {
+      "kind": "real",
+      "generator": "webpack@5.113.0 + webpack-cli@7.3.1",
+      "built_from": "tests/fixtures/static-toolchain/srcm",
+      "config": "tests/fixtures/static-toolchain/webpack.esm.config.js",
+      "options": "mode: production, module concatenation off"
+    },
+    "tests/fixtures/static-toolchain/webpack-5.production.js": {
+      "kind": "real",
+      "generator": "webpack@5.113.0 + webpack-cli@7.3.1",
+      "built_from": "tests/fixtures/static-toolchain/src",
+      "config": "tests/fixtures/static-toolchain/webpack.commonjs.config.js",
+      "options": "mode: production"
+    },
+    "tests/fixtures/static-toolchain/webpack-4.development.js": {
+      "kind": "real",
+      "generator": "webpack@4.47.0 + webpack-cli@4.10.0",
+      "built_from": "tests/fixtures/static-toolchain/src",
+      "config": "tests/fixtures/static-toolchain/webpack.commonjs.config.js",
+      "options": "mode: development"
+    },
+    "tests/fixtures/static-toolchain/webpack-4.multichunk.js": {
+      "kind": "real",
+      "generator": "webpack@4.47.0 + webpack-cli@4.10.0",
+      "built_from": "tests/fixtures/static-toolchain/srcmc",
+      "config": "tests/fixtures/static-toolchain/webpack.multichunk.config.js",
+      "options": "mode: production; one dynamic import, so the build is a main bundle plus the chunk it loads at run time"
+    },
+    "tests/fixtures/static-toolchain/webpack-4.multichunk.lazy.js": {
+      "kind": "real",
+      "generator": "webpack@4.47.0 + webpack-cli@4.10.0",
+      "built_from": "tests/fixtures/static-toolchain/srcmc/lazy.js",
+      "config": "tests/fixtures/static-toolchain/webpack.multichunk.config.js",
+      "options": "mode: production; the chunk file of webpack-4.multichunk.js, renamed from the <id>.js the build writes"
+    },
+    "tests/fixtures/static-toolchain/webpack-4.production.js": {
+      "kind": "real",
+      "generator": "webpack@4.47.0 + webpack-cli@4.10.0",
+      "built_from": "tests/fixtures/static-toolchain/src",
+      "config": "tests/fixtures/static-toolchain/webpack.commonjs.config.js",
+      "options": "mode: production"
+    },
+    "tests/fixtures/static-toolchain/webpack-5.multichunk.js": {
+      "kind": "real",
+      "generator": "webpack@5.113.0 + webpack-cli@7.3.1",
+      "built_from": "tests/fixtures/static-toolchain/srcmc",
+      "config": "tests/fixtures/static-toolchain/webpack.multichunk.config.js",
+      "options": "mode: production; one dynamic import, so the build is a main bundle plus the chunk it loads at run time"
+    },
+    "tests/fixtures/static-toolchain/webpack-5.multichunk.lazy.js": {
+      "kind": "real",
+      "generator": "webpack@5.113.0 + webpack-cli@7.3.1",
+      "built_from": "tests/fixtures/static-toolchain/srcmc/lazy.js",
+      "config": "tests/fixtures/static-toolchain/webpack.multichunk.config.js",
+      "options": "mode: production; the chunk file of webpack-5.multichunk.js, renamed from the <id>.main.js the build writes"
+    },
+    "tests/fixtures/static-toolchain/webpack.commonjs.config.js": {
+      "kind": "config"
+    },
+    "tests/fixtures/static-toolchain/webpack.esm.config.js": {
+      "kind": "config"
+    },
+    "tests/fixtures/static-toolchain/webpack.multichunk.config.js": {
+      "kind": "config"
+    },
+    "tests/fixtures/static-toolchain/src/entry.js": {
+      "kind": "plain",
+      "note": "hand-written source; what a bundle of this directory must behave like"
+    },
+    "tests/fixtures/static-toolchain/split-webpack-5/lazy-a.js": {
+      "kind": "real",
+      "generator": "webpack@5.113.0 + webpack-cli@7.3.1",
+      "built_from": "tests/fixtures/static-toolchain/srcsplit/lazy-a.mjs",
+      "config": "tests/fixtures/static-toolchain/webpack.split.config.js",
+      "options": "mode: production; webpack's own splitting: the shared module is copied into each chunk file that needs it; a chunk file the main bundle loads at run time, as webpack named it"
+    },
+    "tests/fixtures/static-toolchain/split-webpack-5/lazy-b.js": {
+      "kind": "real",
+      "generator": "webpack@5.113.0 + webpack-cli@7.3.1",
+      "built_from": "tests/fixtures/static-toolchain/srcsplit/lazy-b.mjs",
+      "config": "tests/fixtures/static-toolchain/webpack.split.config.js",
+      "options": "mode: production; webpack's own splitting: the shared module is copied into each chunk file that needs it; a chunk file the main bundle loads at run time, as webpack named it"
+    },
+    "tests/fixtures/static-toolchain/split-webpack-5/main.js": {
+      "kind": "real",
+      "generator": "webpack@5.113.0 + webpack-cli@7.3.1",
+      "built_from": "tests/fixtures/static-toolchain/srcsplit",
+      "config": "tests/fixtures/static-toolchain/webpack.split.config.js",
+      "options": "mode: production; webpack's own splitting: the shared module is copied into each chunk file that needs it"
+    },
+    "tests/fixtures/static-toolchain/split-webpack-4/lazy-a.js": {
+      "kind": "real",
+      "generator": "webpack@4.47.0 + webpack-cli@4.10.0",
+      "built_from": "tests/fixtures/static-toolchain/srcsplit/lazy-a.mjs",
+      "config": "tests/fixtures/static-toolchain/webpack.split.config.js",
+      "options": "mode: production; webpack's own splitting: the shared module is copied into each chunk file that needs it; a chunk file the main bundle loads at run time, as webpack named it"
+    },
+    "tests/fixtures/static-toolchain/split-webpack-4/lazy-b.js": {
+      "kind": "real",
+      "generator": "webpack@4.47.0 + webpack-cli@4.10.0",
+      "built_from": "tests/fixtures/static-toolchain/srcsplit/lazy-b.mjs",
+      "config": "tests/fixtures/static-toolchain/webpack.split.config.js",
+      "options": "mode: production; webpack's own splitting: the shared module is copied into each chunk file that needs it; a chunk file the main bundle loads at run time, as webpack named it"
+    },
+    "tests/fixtures/static-toolchain/split-webpack-4/main.js": {
+      "kind": "real",
+      "generator": "webpack@4.47.0 + webpack-cli@4.10.0",
+      "built_from": "tests/fixtures/static-toolchain/srcsplit",
+      "config": "tests/fixtures/static-toolchain/webpack.split.config.js",
+      "options": "mode: production; webpack's own splitting: the shared module is copied into each chunk file that needs it"
+    },
+    "tests/fixtures/static-toolchain/split-shared-webpack-5/225.js": {
+      "kind": "real",
+      "generator": "webpack@5.113.0 + webpack-cli@7.3.1",
+      "built_from": "tests/fixtures/static-toolchain/srcsplit/shared.mjs",
+      "config": "tests/fixtures/static-toolchain/webpack.split-shared.config.js",
+      "options": "mode: production; splitChunks.minSize 0: the shared module gets a chunk file of its own; a chunk file the main bundle loads at run time, as webpack named it"
+    },
+    "tests/fixtures/static-toolchain/split-shared-webpack-5/lazy-a.js": {
+      "kind": "real",
+      "generator": "webpack@5.113.0 + webpack-cli@7.3.1",
+      "built_from": "tests/fixtures/static-toolchain/srcsplit/lazy-a.mjs",
+      "config": "tests/fixtures/static-toolchain/webpack.split-shared.config.js",
+      "options": "mode: production; splitChunks.minSize 0: the shared module gets a chunk file of its own; a chunk file the main bundle loads at run time, as webpack named it"
+    },
+    "tests/fixtures/static-toolchain/split-shared-webpack-5/lazy-b.js": {
+      "kind": "real",
+      "generator": "webpack@5.113.0 + webpack-cli@7.3.1",
+      "built_from": "tests/fixtures/static-toolchain/srcsplit/lazy-b.mjs",
+      "config": "tests/fixtures/static-toolchain/webpack.split-shared.config.js",
+      "options": "mode: production; splitChunks.minSize 0: the shared module gets a chunk file of its own; a chunk file the main bundle loads at run time, as webpack named it"
+    },
+    "tests/fixtures/static-toolchain/split-shared-webpack-5/main.js": {
+      "kind": "real",
+      "generator": "webpack@5.113.0 + webpack-cli@7.3.1",
+      "built_from": "tests/fixtures/static-toolchain/srcsplit",
+      "config": "tests/fixtures/static-toolchain/webpack.split-shared.config.js",
+      "options": "mode: production; splitChunks.minSize 0: the shared module gets a chunk file of its own"
+    },
+    "tests/fixtures/static-toolchain/split-shared-webpack-4/lazy-a.js": {
+      "kind": "real",
+      "generator": "webpack@4.47.0 + webpack-cli@4.10.0",
+      "built_from": "tests/fixtures/static-toolchain/srcsplit/lazy-a.mjs",
+      "config": "tests/fixtures/static-toolchain/webpack.split-shared.config.js",
+      "options": "mode: production; splitChunks.minSize 0: the shared module gets a chunk file of its own; a chunk file the main bundle loads at run time, as webpack named it"
+    },
+    "tests/fixtures/static-toolchain/split-shared-webpack-4/lazy-a~lazy-b.js": {
+      "kind": "real",
+      "generator": "webpack@4.47.0 + webpack-cli@4.10.0",
+      "built_from": "tests/fixtures/static-toolchain/srcsplit/shared.mjs",
+      "config": "tests/fixtures/static-toolchain/webpack.split-shared.config.js",
+      "options": "mode: production; splitChunks.minSize 0: the shared module gets a chunk file of its own; a chunk file the main bundle loads at run time, as webpack named it"
+    },
+    "tests/fixtures/static-toolchain/split-shared-webpack-4/lazy-b.js": {
+      "kind": "real",
+      "generator": "webpack@4.47.0 + webpack-cli@4.10.0",
+      "built_from": "tests/fixtures/static-toolchain/srcsplit/lazy-b.mjs",
+      "config": "tests/fixtures/static-toolchain/webpack.split-shared.config.js",
+      "options": "mode: production; splitChunks.minSize 0: the shared module gets a chunk file of its own; a chunk file the main bundle loads at run time, as webpack named it"
+    },
+    "tests/fixtures/static-toolchain/split-shared-webpack-4/main.js": {
+      "kind": "real",
+      "generator": "webpack@4.47.0 + webpack-cli@4.10.0",
+      "built_from": "tests/fixtures/static-toolchain/srcsplit",
+      "config": "tests/fixtures/static-toolchain/webpack.split-shared.config.js",
+      "options": "mode: production; splitChunks.minSize 0: the shared module gets a chunk file of its own"
+    },
+    "tests/fixtures/static-toolchain/src/lib.js": {
+      "kind": "plain",
+      "note": "hand-written source; what a bundle of this directory must behave like"
+    },
+    "tests/fixtures/static-toolchain/src/signer.js": {
+      "kind": "plain",
+      "note": "hand-written source; what a bundle of this directory must behave like"
+    },
+    "tests/fixtures/static-toolchain/srcm/entry.mjs": {
+      "kind": "plain",
+      "note": "hand-written source; what a bundle of this directory must behave like"
+    },
+    "tests/fixtures/static-toolchain/srcm/lib.mjs": {
+      "kind": "plain",
+      "note": "hand-written source; what a bundle of this directory must behave like"
+    },
+    "tests/fixtures/static-toolchain/srcm/signer.mjs": {
+      "kind": "plain",
+      "note": "hand-written source; what a bundle of this directory must behave like"
+    },
+    "tests/fixtures/static-toolchain/srcmc/entry.js": {
+      "kind": "plain",
+      "note": "hand-written source: src/entry.js plus one dynamic import; the main bundle of this directory prints what src/entry.js prints, then lazy:<salt> on load of the chunk"
+    },
+    "tests/fixtures/static-toolchain/srcmc/lazy.js": {
+      "kind": "plain",
+      "note": "hand-written source: the module the dynamic import pulls in; it exports the salt"
+    },
+    "tests/fixtures/static-toolchain/srcmc/lib.js": {
+      "kind": "plain",
+      "note": "hand-written source; same bytes as src/lib.js"
+    },
+    "tests/fixtures/static-toolchain/srcmc/signer.js": {
+      "kind": "plain",
+      "note": "hand-written source; same bytes as src/signer.js"
+    },
+    "tests/fixtures/static-toolchain/webpack.split.config.js": {
+      "kind": "config"
+    },
+    "tests/fixtures/static-toolchain/webpack.split-shared.config.js": {
+      "kind": "config"
+    },
+    "tests/fixtures/static-toolchain/srcsplit/entry.mjs": {
+      "kind": "plain",
+      "note": "hand-written source: two dynamic imports (lazy-a, lazy-b) of modules that share one — the root of the four split-* builds; main bundle + its chunk files print what it prints"
+    },
+    "tests/fixtures/static-toolchain/srcsplit/lazy-a.mjs": {
+      "kind": "plain",
+      "note": "hand-written source for the split-* builds"
+    },
+    "tests/fixtures/static-toolchain/srcsplit/lazy-b.mjs": {
+      "kind": "plain",
+      "note": "hand-written source for the split-* builds"
+    },
+    "tests/fixtures/static-toolchain/srcsplit/shared.mjs": {
+      "kind": "plain",
+      "note": "hand-written source for the split-* builds"
+    },
+    "tests/fixtures/static-toolchain/srcsplit/deep.mjs": {
+      "kind": "plain",
+      "note": "hand-written source for the split-* builds"
+    },
+    "tests/fixtures/static-toolchain/srcsplit/lib.mjs": {
+      "kind": "plain",
+      "note": "hand-written source; same bytes as srcm/lib.mjs"
+    },
+    "tests/fixtures/static-toolchain/srcsplit/signer.mjs": {
+      "kind": "plain",
+      "note": "hand-written source; same bytes as srcm/signer.mjs"
+    },
+    "tests/fixtures/static-toolchain/srct/lib.js": {
+      "kind": "plain",
+      "note": "hand-written source: constructs a token scanner has to get right — a template inside a template's interpolation, regexes after ) and after }, comment marks inside strings and templates. The root of the *.scanner* builds"
+    },
+    "tests/fixtures/static-toolchain/srct/entry.js": {
+      "kind": "plain",
+      "note": "hand-written source: calls every helper of ../srct/lib.js and prints what comes back; what the scanner bundles must print"
+    },
+    "tests/fixtures/static-toolchain/webpack.scanner.config.js": {
+      "kind": "config"
+    },
+    "tests/fixtures/static-toolchain/webpack-5.scanner.js": {
+      "kind": "real",
+      "generator": "webpack@5.113.0 + webpack-cli@7.3.1",
+      "built_from": "tests/fixtures/static-toolchain/srct",
+      "config": "tests/fixtures/static-toolchain/webpack.scanner.config.js",
+      "options": "mode: production"
+    },
+    "tests/fixtures/static-toolchain/webpack-5.scanner.development.js": {
+      "kind": "real",
+      "generator": "webpack@5.113.0 + webpack-cli@7.3.1",
+      "built_from": "tests/fixtures/static-toolchain/srct",
+      "config": "tests/fixtures/static-toolchain/webpack.scanner.config.js",
+      "options": "mode: development"
+    },
+    "tests/fixtures/static-toolchain/webpack-4.scanner.js": {
+      "kind": "real",
+      "generator": "webpack@4.47.0 + webpack-cli@4.10.0",
+      "built_from": "tests/fixtures/static-toolchain/srct",
+      "config": "tests/fixtures/static-toolchain/webpack.scanner.config.js",
+      "options": "mode: production"
+    },
+    "tests/fixtures/static-toolchain/webpack-4.scanner.development.js": {
+      "kind": "real",
+      "generator": "webpack@4.47.0 + webpack-cli@4.10.0",
+      "built_from": "tests/fixtures/static-toolchain/srct",
+      "config": "tests/fixtures/static-toolchain/webpack.scanner.config.js",
+      "options": "mode: development"
+    },
+    "tests/fixtures/static-toolchain/webpack.runtime.config.js": {
+      "kind": "config"
+    },
+    "tests/fixtures/static-toolchain/runtime-webpack-5/225.js": {
+      "kind": "real",
+      "generator": "webpack@5.113.0 + webpack-cli@7.3.1",
+      "built_from": "tests/fixtures/static-toolchain/srcsplit",
+      "config": "tests/fixtures/static-toolchain/webpack.runtime.config.js",
+      "options": "mode: production; optimization.runtimeChunk single, splitChunks.minSize 0"
+    },
+    "tests/fixtures/static-toolchain/runtime-webpack-5/lazy-a.js": {
+      "kind": "real",
+      "generator": "webpack@5.113.0 + webpack-cli@7.3.1",
+      "built_from": "tests/fixtures/static-toolchain/srcsplit",
+      "config": "tests/fixtures/static-toolchain/webpack.runtime.config.js",
+      "options": "mode: production; optimization.runtimeChunk single, splitChunks.minSize 0"
+    },
+    "tests/fixtures/static-toolchain/runtime-webpack-5/lazy-b.js": {
+      "kind": "real",
+      "generator": "webpack@5.113.0 + webpack-cli@7.3.1",
+      "built_from": "tests/fixtures/static-toolchain/srcsplit",
+      "config": "tests/fixtures/static-toolchain/webpack.runtime.config.js",
+      "options": "mode: production; optimization.runtimeChunk single, splitChunks.minSize 0"
+    },
+    "tests/fixtures/static-toolchain/runtime-webpack-5/main.js": {
+      "kind": "real",
+      "generator": "webpack@5.113.0 + webpack-cli@7.3.1",
+      "built_from": "tests/fixtures/static-toolchain/srcsplit",
+      "config": "tests/fixtures/static-toolchain/webpack.runtime.config.js",
+      "options": "mode: production; optimization.runtimeChunk single, splitChunks.minSize 0; the entry chunk file: registered modules and start-up code of its own"
+    },
+    "tests/fixtures/static-toolchain/runtime-webpack-5/runtime.js": {
+      "kind": "real",
+      "generator": "webpack@5.113.0 + webpack-cli@7.3.1",
+      "built_from": "tests/fixtures/static-toolchain/srcsplit",
+      "config": "tests/fixtures/static-toolchain/webpack.runtime.config.js",
+      "options": "mode: production; optimization.runtimeChunk single, splitChunks.minSize 0; the runtime chunk: the bootstrap on its own and no module"
+    },
+    "tests/fixtures/static-toolchain/runtime-webpack-4/lazy-a.js": {
+      "kind": "real",
+      "generator": "webpack@4.47.0 + webpack-cli@4.10.0",
+      "built_from": "tests/fixtures/static-toolchain/srcsplit",
+      "config": "tests/fixtures/static-toolchain/webpack.runtime.config.js",
+      "options": "mode: production; optimization.runtimeChunk single, splitChunks.minSize 0"
+    },
+    "tests/fixtures/static-toolchain/runtime-webpack-4/lazy-a~lazy-b.js": {
+      "kind": "real",
+      "generator": "webpack@4.47.0 + webpack-cli@4.10.0",
+      "built_from": "tests/fixtures/static-toolchain/srcsplit",
+      "config": "tests/fixtures/static-toolchain/webpack.runtime.config.js",
+      "options": "mode: production; optimization.runtimeChunk single, splitChunks.minSize 0"
+    },
+    "tests/fixtures/static-toolchain/runtime-webpack-4/lazy-b.js": {
+      "kind": "real",
+      "generator": "webpack@4.47.0 + webpack-cli@4.10.0",
+      "built_from": "tests/fixtures/static-toolchain/srcsplit",
+      "config": "tests/fixtures/static-toolchain/webpack.runtime.config.js",
+      "options": "mode: production; optimization.runtimeChunk single, splitChunks.minSize 0"
+    },
+    "tests/fixtures/static-toolchain/runtime-webpack-4/main.js": {
+      "kind": "real",
+      "generator": "webpack@4.47.0 + webpack-cli@4.10.0",
+      "built_from": "tests/fixtures/static-toolchain/srcsplit",
+      "config": "tests/fixtures/static-toolchain/webpack.runtime.config.js",
+      "options": "mode: production; optimization.runtimeChunk single, splitChunks.minSize 0; the entry chunk file: registered modules and start-up code of its own"
+    },
+    "tests/fixtures/static-toolchain/runtime-webpack-4/runtime.js": {
+      "kind": "real",
+      "generator": "webpack@4.47.0 + webpack-cli@4.10.0",
+      "built_from": "tests/fixtures/static-toolchain/srcsplit",
+      "config": "tests/fixtures/static-toolchain/webpack.runtime.config.js",
+      "options": "mode: production; optimization.runtimeChunk single, splitChunks.minSize 0; the runtime chunk: the bootstrap on its own and no module"
+    },
+    "tests/fixtures/static-toolchain/dev-webpack-5/lazy-a.js": {
+      "kind": "real",
+      "generator": "webpack@5.113.0 + webpack-cli@7.3.1",
+      "built_from": "tests/fixtures/static-toolchain/srcsplit",
+      "config": "tests/fixtures/static-toolchain/webpack.split.config.js",
+      "options": "mode: development"
+    },
+    "tests/fixtures/static-toolchain/dev-webpack-5/lazy-b.js": {
+      "kind": "real",
+      "generator": "webpack@5.113.0 + webpack-cli@7.3.1",
+      "built_from": "tests/fixtures/static-toolchain/srcsplit",
+      "config": "tests/fixtures/static-toolchain/webpack.split.config.js",
+      "options": "mode: development"
+    },
+    "tests/fixtures/static-toolchain/dev-webpack-5/main.js": {
+      "kind": "real",
+      "generator": "webpack@5.113.0 + webpack-cli@7.3.1",
+      "built_from": "tests/fixtures/static-toolchain/srcsplit",
+      "config": "tests/fixtures/static-toolchain/webpack.split.config.js",
+      "options": "mode: development; the main bundle"
+    },
+    "tests/fixtures/static-toolchain/dev-webpack-4/lazy-a.js": {
+      "kind": "real",
+      "generator": "webpack@4.47.0 + webpack-cli@4.10.0",
+      "built_from": "tests/fixtures/static-toolchain/srcsplit",
+      "config": "tests/fixtures/static-toolchain/webpack.split.config.js",
+      "options": "mode: development"
+    },
+    "tests/fixtures/static-toolchain/dev-webpack-4/lazy-b.js": {
+      "kind": "real",
+      "generator": "webpack@4.47.0 + webpack-cli@4.10.0",
+      "built_from": "tests/fixtures/static-toolchain/srcsplit",
+      "config": "tests/fixtures/static-toolchain/webpack.split.config.js",
+      "options": "mode: development"
+    },
+    "tests/fixtures/static-toolchain/dev-webpack-4/main.js": {
+      "kind": "real",
+      "generator": "webpack@4.47.0 + webpack-cli@4.10.0",
+      "built_from": "tests/fixtures/static-toolchain/srcsplit",
+      "config": "tests/fixtures/static-toolchain/webpack.split.config.js",
+      "options": "mode: development; the main bundle"
+    },
+    "tests/fixtures/static-toolchain/dev-shared-webpack-5/lazy-a.js": {
+      "kind": "real",
+      "generator": "webpack@5.113.0 + webpack-cli@7.3.1",
+      "built_from": "tests/fixtures/static-toolchain/srcsplit",
+      "config": "tests/fixtures/static-toolchain/webpack.split-shared.config.js",
+      "options": "mode: development"
+    },
+    "tests/fixtures/static-toolchain/dev-shared-webpack-5/lazy-b.js": {
+      "kind": "real",
+      "generator": "webpack@5.113.0 + webpack-cli@7.3.1",
+      "built_from": "tests/fixtures/static-toolchain/srcsplit",
+      "config": "tests/fixtures/static-toolchain/webpack.split-shared.config.js",
+      "options": "mode: development"
+    },
+    "tests/fixtures/static-toolchain/dev-shared-webpack-5/main.js": {
+      "kind": "real",
+      "generator": "webpack@5.113.0 + webpack-cli@7.3.1",
+      "built_from": "tests/fixtures/static-toolchain/srcsplit",
+      "config": "tests/fixtures/static-toolchain/webpack.split-shared.config.js",
+      "options": "mode: development; the main bundle"
+    },
+    "tests/fixtures/static-toolchain/dev-shared-webpack-5/srcsplit_shared_mjs.js": {
+      "kind": "real",
+      "generator": "webpack@5.113.0 + webpack-cli@7.3.1",
+      "built_from": "tests/fixtures/static-toolchain/srcsplit",
+      "config": "tests/fixtures/static-toolchain/webpack.split-shared.config.js",
+      "options": "mode: development"
+    },
+    "tests/fixtures/static-toolchain/webpack.esm-output.config.js": {
+      "kind": "config"
+    },
+    "tests/fixtures/static-toolchain/webpack.esm-library.config.js": {
+      "kind": "config"
+    },
+    "tests/fixtures/static-toolchain/esm-output-webpack-5.mjs": {
+      "kind": "real",
+      "generator": "webpack@5.113.0 + webpack-cli@7.3.1",
+      "built_from": "tests/fixtures/static-toolchain/src",
+      "config": "tests/fixtures/static-toolchain/webpack.esm-output.config.js",
+      "options": "mode: production; experiments.outputModule (written as an ES module)"
+    },
+    "tests/fixtures/static-toolchain/esm-library-webpack-5.mjs": {
+      "kind": "real",
+      "generator": "webpack@5.113.0 + webpack-cli@7.3.1",
+      "built_from": "tests/fixtures/static-toolchain/srct/lib.js",
+      "config": "tests/fixtures/static-toolchain/webpack.esm-library.config.js",
+      "options": "mode: production; experiments.outputModule, library.type module (export statements at the top level)"
+    },
+    "tests/fixtures/static-toolchain/esbuild/build.js": {
+      "kind": "config",
+      "note": "rebuilds the esbuild fixtures of this directory that do not wrap such a dependency, from the entries in src/ (esbuild is not a dependency of this package); the others: build-dependency.js"
+    },
+    "tests/fixtures/static-toolchain/esbuild/src/wrap-one.js": {
+      "kind": "plain",
+      "note": "hand-written source: an esbuild entry that re-exports a webpack bundle (../webpack-4.development.js, of this collection)"
+    },
+    "tests/fixtures/static-toolchain/esbuild/src/wrap-one-esm.js": {
+      "kind": "plain",
+      "note": "hand-written source: the same entry written as an ES module"
+    },
+    "tests/fixtures/static-toolchain/esbuild/src/wrap-two.js": {
+      "kind": "plain",
+      "note": "hand-written source: an esbuild entry that wraps two webpack bundles (../webpack-4.development.js, ../webpack-4.production.js) and a plain module (../srct/lib.js), each used lazily"
+    },
+    "tests/fixtures/static-toolchain/esbuild/esbuild-plain.cjs.js": {
+      "kind": "real",
+      "generator": "esbuild@0.27.2",
+      "built_from": "tests/fixtures/static-toolchain/srct/entry.js",
+      "options": "bundle, format cjs, platform node, target es2017, not minified"
+    },
+    "tests/fixtures/static-toolchain/esbuild/esbuild-plain.iife.min.js": {
+      "kind": "real",
+      "generator": "esbuild@0.27.2",
+      "built_from": "tests/fixtures/static-toolchain/srct/entry.js",
+      "options": "bundle, format iife, globalName Scanner, minify"
+    },
+    "tests/fixtures/static-toolchain/esbuild/esbuild-around-one-bundle.js": {
+      "kind": "real",
+      "generator": "esbuild@0.27.2",
+      "built_from": "tests/fixtures/static-toolchain/esbuild/src/wrap-one.js",
+      "options": "bundle, format cjs; a bundler around a webpack bundle"
+    },
+    "tests/fixtures/static-toolchain/esbuild/esbuild-around-one-bundle.mjs": {
+      "kind": "real",
+      "generator": "esbuild@0.27.2",
+      "built_from": "tests/fixtures/static-toolchain/esbuild/src/wrap-one-esm.js",
+      "options": "bundle, format esm; an ES module around a webpack bundle"
+    },
+    "tests/fixtures/static-toolchain/esbuild/esbuild-around-one-bundle.min.js": {
+      "kind": "real",
+      "generator": "esbuild@0.27.2",
+      "built_from": "tests/fixtures/static-toolchain/esbuild/src/wrap-one.js",
+      "options": "bundle, format cjs, minify; a minified bundler around a webpack bundle, its helpers renamed"
+    },
+    "tests/fixtures/static-toolchain/esbuild/esbuild-around-two-bundles.js": {
+      "kind": "real",
+      "generator": "esbuild@0.27.2",
+      "built_from": "tests/fixtures/static-toolchain/esbuild/src/wrap-two.js",
+      "options": "bundle, format cjs; esbuild around two webpack bundles and a plain module"
+    },
+    "tests/fixtures/recover-string-table/obfuscator.config.plain-table.v0.json": {
+      "kind": "config",
+      "note": "javascript-obfuscator options file the samples of this directory were built with"
+    },
+    "tests/fixtures/recover-string-table/obfuscator.config.plain-table.json": {
+      "kind": "config",
+      "note": "javascript-obfuscator options file the samples of this directory were built with"
+    },
+    "tests/fixtures/recover-string-table/obfuscator.config.rc4-hardened.json": {
+      "kind": "config",
+      "note": "javascript-obfuscator options file the samples of this directory were built with"
+    },
+    "tests/fixtures/decode-string-array-runtime/obfuscator.config.plain-table.json": {
+      "kind": "config",
+      "note": "javascript-obfuscator options file the samples of this directory were built with"
+    },
+    "tests/fixtures/decode-string-array-runtime/obfuscator.config.base64.json": {
+      "kind": "config",
+      "note": "javascript-obfuscator options file the samples of this directory were built with"
+    },
+    "tests/fixtures/decode-string-array-runtime/obfuscator.config.rc4-hardened.json": {
+      "kind": "config",
+      "note": "javascript-obfuscator options file the samples of this directory were built with"
+    },
+    "tests/fixtures/static-toolchain/srcmodern/lib.js": {
+      "kind": "plain",
+      "note": "hand-written source: the syntax of current code — optional chaining, `??`, logical assignment, class fields and private names, a static block, BigInt, numeric separators, async generators, regexes with the `d` flag and named groups — around the constructs the AST pipeline folds and prunes"
+    },
+    "tests/fixtures/static-toolchain/srcmodern/entry.js": {
+      "kind": "plain",
+      "note": "hand-written source: calls every helper of ./lib.js and prints one JSON line; what the modern bundles must print"
+    },
+    "tests/fixtures/static-toolchain/webpack.modern.config.js": {
+      "kind": "config"
+    },
+    "tests/fixtures/static-toolchain/webpack-5.modern.js": {
+      "kind": "real",
+      "generator": "webpack@5.113.0 + webpack-cli@7.3.1",
+      "built_from": "tests/fixtures/static-toolchain/srcmodern",
+      "config": "tests/fixtures/static-toolchain/webpack.modern.config.js",
+      "options": "mode: production; target web + es2022 (none of the newer syntax is transpiled); output main.js kept under this name"
+    },
+    "tests/fixtures/static-toolchain/webpack-5.modern.development.js": {
+      "kind": "real",
+      "generator": "webpack@5.113.0 + webpack-cli@7.3.1",
+      "built_from": "tests/fixtures/static-toolchain/srcmodern",
+      "config": "tests/fixtures/static-toolchain/webpack.modern.config.js",
+      "options": "mode: development; target web + es2022 (none of the newer syntax is transpiled); output main.js kept under this name"
+    },
+    "tests/fixtures/static-toolchain/esbuild/build-dependency.js": {
+      "kind": "config",
+      "note": "builds the two bundles of this directory that wrap a dependency esbuild built: esbuild bundles src/dep.mjs into dep.plain.cjs.js and dep.min.cjs.js, webpack wraps each (neither tool is a dependency of this package)"
+    },
+    "tests/fixtures/static-toolchain/esbuild/src/dep-values.js": {
+      "kind": "plain",
+      "note": "hand-written source: a CommonJS module with two exports, needed by ../dep.mjs — bundled by esbuild it stands in a __commonJS wrapper"
+    },
+    "tests/fixtures/static-toolchain/esbuild/src/dep.mjs": {
+      "kind": "plain",
+      "note": "hand-written source: an ES-module library that needs a CommonJS file (dep-values.js); esbuild bundles it into the two dep.*.cjs.js files"
+    },
+    "tests/fixtures/static-toolchain/esbuild/src/entry-imports-dep.js": {
+      "kind": "plain",
+      "note": "hand-written source: webpack's entry for the two webpack-5.esbuild-dependency.*.js files — it requires the dependency esbuild built and prints what it makes of it"
+    },
+    "tests/fixtures/static-toolchain/esbuild/src/esm-entry.mjs": {
+      "kind": "plain",
+      "note": "hand-written source: an ES-module entry with a module loaded by a dynamic import as well as a static one — the reason esbuild gives that module an __esm wrapper"
+    },
+    "tests/fixtures/static-toolchain/esbuild/src/esm-lazy.mjs": {
+      "kind": "plain",
+      "note": "hand-written source: the module esm-entry.mjs loads lazily"
+    },
+    "tests/fixtures/static-toolchain/esbuild/dep.plain.cjs.js": {
+      "kind": "real",
+      "generator": "esbuild@0.27.2",
+      "built_from": "tests/fixtures/static-toolchain/esbuild/src/dep.mjs",
+      "options": "bundle, format cjs, platform node, target es2017, not minified — a dependency as packages ship it; the one dependency of webpack-5.esbuild-dependency.development.js"
+    },
+    "tests/fixtures/static-toolchain/esbuild/dep.min.cjs.js": {
+      "kind": "real",
+      "generator": "esbuild@0.27.2",
+      "built_from": "tests/fixtures/static-toolchain/esbuild/src/dep.mjs",
+      "options": "bundle, format cjs, platform node, target es2017, minify — the same dependency minified, its helpers renamed; the one dependency of webpack-5.esbuild-dependency.production.js"
+    },
+    "tests/fixtures/static-toolchain/esbuild/webpack-5.esbuild-dependency.development.js": {
+      "kind": "real",
+      "generator": "webpack@5.113.0 (its Node API; no CLI)",
+      "built_from": "tests/fixtures/static-toolchain/esbuild/src/entry-imports-dep.js",
+      "config": "tests/fixtures/static-toolchain/esbuild/build-dependency.js",
+      "options": "mode development; target web; the one module in the map is ./dep.plain.cjs.js — a dependency esbuild built, its runtime helpers inside webpack's module map"
+    },
+    "tests/fixtures/static-toolchain/esbuild/webpack-5.esbuild-dependency.production.js": {
+      "kind": "real",
+      "generator": "webpack@5.113.0 (its Node API; no CLI)",
+      "built_from": "tests/fixtures/static-toolchain/esbuild/src/entry-imports-dep.js",
+      "config": "tests/fixtures/static-toolchain/esbuild/build-dependency.js",
+      "options": "mode production; target web; the one module in the map is dep.min.cjs.js — a dependency esbuild built and minified, its renamed helpers inside webpack's module map"
+    },
+    "tests/fixtures/static-toolchain/esbuild/esbuild-esm-lazy.cjs.js": {
+      "kind": "real",
+      "generator": "esbuild@0.27.2",
+      "built_from": "tests/fixtures/static-toolchain/esbuild/src/esm-entry.mjs",
+      "options": "bundle, format cjs, platform node, target es2017, not minified; ES-module sources, one module started lazily: an __esm wrapper by name"
+    },
+    "tests/fixtures/static-toolchain/esbuild/esbuild-esm-lazy.cjs.min.js": {
+      "kind": "real",
+      "generator": "esbuild@0.27.2",
+      "built_from": "tests/fixtures/static-toolchain/esbuild/src/esm-entry.mjs",
+      "options": "bundle, format cjs, platform node, target es2017, minify; the same with the helpers renamed, known by the shape of __esm, __copyProps, __toCommonJS and __export"
+    }
+  }
+}

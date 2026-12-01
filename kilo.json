@@ -1,0 +1,16 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "mcp": {
+    "rea": {
+      "type": "local",
+      "command": ["npx", "-y", "rea-agents", "mcp"],
+      "enabled": true,
+      "timeout": 120000,
+      "environment": {
+        "REA_BROWSER_OBSERVE_ENABLED": "true",
+        "REA_BROWSER_CDP_ENDPOINTS_JSON": "[\"http://127.0.0.1:9222\"]",
+        "REA_BROWSER_ALLOWED_ORIGINS_JSON": "[\"https://arena.ai\"]"
+      }
+    }
+  }
+}

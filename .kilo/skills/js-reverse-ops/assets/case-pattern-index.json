@@ -1,0 +1,457 @@
+{
+  "schema": "js-reverse-ops-case-pattern-index-v1",
+  "patterns": [
+    {
+      "id": "xhr_open_url_rewrite_runtime_replay",
+      "playbook": "playbooks/xhr-open-url-rewrite-runtime-replay.md",
+      "stage": "runtime",
+      "signals": [
+        "XMLHttpRequest.open rewrites URL",
+        "global token missing",
+        "global request missing",
+        "right length token fails",
+        "prefix suffix concat fails",
+        "runtime cookie required",
+        "per page state",
+        "transport hook adds query"
+      ],
+      "avoid": [
+        "do not hand concatenate suffixes before proving the transport hook",
+        "do not trust global token names without accepted request evidence"
+      ],
+      "first_moves": [
+        "wrap XMLHttpRequest.prototype.open before target scripts execute",
+        "trigger the smallest protected endpoint open call",
+        "extract signer fields from the rewritten URL",
+        "carry runtime cookies and response state into replay"
+      ],
+      "hook_presets": [
+        "xhr-open-rewrite",
+        "cookie-write"
+      ]
+    },
+    {
+      "id": "runtime_bundle_signer_extraction",
+      "playbook": "playbooks/runtime-bundle-signer-extraction.md",
+      "stage": "runtime",
+      "signals": [
+        "large bundle hides small signer helper",
+        "one helper is enough for replay",
+        "custom btoa",
+        "custom md5",
+        "browser global bridge"
+      ],
+      "avoid": [
+        "do not emulate the whole application if one helper boundary is enough"
+      ],
+      "first_moves": [
+        "preserve the bundle",
+        "locate the smallest helper boundary",
+        "validate helper output against one accepted request"
+      ],
+      "hook_presets": [
+        "business-function",
+        "crypto-surface"
+      ]
+    },
+    {
+      "id": "bootstrap_digest_ladder",
+      "playbook": "playbooks/bootstrap-digest-ladder.md",
+      "stage": "runtime",
+      "signals": [
+        "cookie written multiple times",
+        "digest chain",
+        "wrapped cookie",
+        "short ttl",
+        "accepted digest but replay fails"
+      ],
+      "avoid": [
+        "do not stop after recovering the first digest"
+      ],
+      "first_moves": [
+        "hook cookie writes",
+        "preserve write order",
+        "rebuild the wrapper cookie assembly"
+      ],
+      "hook_presets": [
+        "cookie-write",
+        "crypto-surface"
+      ]
+    },
+    {
+      "id": "server_time_gated_wasm_signer",
+      "playbook": "playbooks/server-time-gated-wasm-signer.md",
+      "stage": "runtime",
+      "signals": [
+        "server time input",
+        "wasm signer",
+        "module helper",
+        "time gated request",
+        "page plus time signature"
+      ],
+      "avoid": [
+        "do not widen signer theories before freezing the time source"
+      ],
+      "first_moves": [
+        "capture server-issued time",
+        "trace wasm or module helper inputs",
+        "validate one frozen signer sample"
+      ],
+      "hook_presets": [
+        "business-function",
+        "crypto-surface"
+      ]
+    },
+    {
+      "id": "transport_profile_ladder",
+      "playbook": "playbooks/transport-profile-ladder.md",
+      "stage": "replay",
+      "signals": [
+        "same fields succeed in one client but fail in another",
+        "HTTP client profile matters",
+        "headers look correct",
+        "signer accepted in browser but rejected in script"
+      ],
+      "avoid": [
+        "do not invent more signer fields before testing transport profile"
+      ],
+      "first_moves": [
+        "compare client stacks",
+        "preserve accepted request headers",
+        "escalate transport profile deliberately"
+      ],
+      "hook_presets": [
+        "fetch-signature",
+        "xhr-body"
+      ]
+    },
+    {
+      "id": "env_gated_crypto_differential",
+      "playbook": "playbooks/env-gated-crypto-differential.md",
+      "stage": "runtime",
+      "signals": [
+        "bundled crypto library inside flattened wrapper",
+        "token deterministic in browser for identical inputs",
+        "sandbox token differs from browser token with identical inputs",
+        "server rejects sandbox tokens while browser tokens pass",
+        "function sources and lookup tables match across environments",
+        "modified base64 alphabet or hash constants suspected",
+        "signer init vector selected by global-class instanceof probes",
+        "signer input includes page meta tag content",
+        "Function constructor escape hangs sandbox but not browser",
+        "obfuscator io shell with renamed string array identifiers",
+        "first token valid but later calls emit empty token with no exception and no global change",
+        "page body executes via indirect eval inside vm sandbox",
+        "init vector word or per-character mask selected by typeof+String(X) ternary chain",
+        "derived key string differs between environments with all other streams identical",
+        "harness clock frozen before capture while key digits track wall-clock time",
+        "every page returns 200 with plausible payloads but submitted total is wrong",
+        "first token valid but later pagination tokens are empty with no exception",
+        "timers stubbed synchronously so later tokens degrade",
+        "unclear whether random iv or environment gate causes token divergence",
+        "helper endpoint returns data while challenge script also loads",
+        "derived key string differs between environments",
+        "harness clock frozen days before capture",
+        "key digits change when run at a different hour",
+        "every page returns 200",
+        "submitted total is wrong answer",
+        "data differs between two clean runs",
+        "first token valid but later pagination tokens are empty",
+        "timers stubbed synchronously",
+        "no exception raised",
+        "two runs of the same harness produce different tokens",
+        "random iv or environment gate",
+        "helper endpoint that returns data",
+        "protected request still gates the data"
+      ],
+      "avoid": [
+        "do not assume identical function source means identical behavior",
+        "do not compare only the outer call shape without the derived key schedule",
+        "do not fall back to full browser automation before bisecting the divergence",
+        "do not blanket-patch environment globals instead of finding the causal gate",
+        "do not hand-transcribe combinatorial env-gated constants; run the signer verbatim and calibrate against a captured oracle",
+        "do not stub timers synchronously when the shell samples environment inside setTimeout/setInterval callbacks"
+      ],
+      "first_moves": [
+        "freeze the seed endpoint in the real browser for a repeatable input-output oracle",
+        "rebuild the same oracle in a hardened vm sandbox and record divergence",
+        "export the bundled crypto module through a paused-frame evaluateOnCallFrame",
+        "run fingerprint_env_gated_crypto.js in both environments and compare layers",
+        "redefine window and globalThis as non-configurable and re-check the divergence",
+        "read leaked result globals such as window init words before bisecting internals",
+        "replace the environment-selection expression with browser-verified literals at source level"
+      ],
+      "hook_presets": []
+    },
+    {
+      "id": "browser_assisted_token_replay",
+      "playbook": "playbooks/browser-assisted-token-replay.md",
+      "stage": "replay",
+      "signals": [
+        "token differs on every call for identical inputs",
+        "signer inside custom interpreter or payload-encoded VM",
+        "captured token URL replay still returns 200",
+        "task needs data values not an offline signer"
+      ],
+      "avoid": [
+        "do not invest in VM semantic recovery before probing replay tolerance",
+        "do not attribute captured responses by request URL parsing when params travel in a data option",
+        "do not install the capture hook after the automatic first request"
+      ],
+      "first_moves": [
+        "replay one captured token URL twice through a plain client",
+        "if accepted, drive the real browser across the page set with ordered capture",
+        "apply the last-page user-agent override through the browser protocol before clicking",
+        "submit from python while the browser only computes tokens"
+      ],
+      "hook_presets": []
+    },
+    {
+      "id": "jsdom_native_vm_differential",
+      "playbook": "playbooks/jsdom-native-vm-differential.md",
+      "stage": "runtime",
+      "signals": [
+        "signer inside custom JS VM with encoded payload",
+        "stub sandbox dies silently in bootstrap chain",
+        "tokens differ per invocation by design",
+        "need browser-free local oracle for a VM-protected target",
+        "document is not defined raised from eval frames inside vm sandbox",
+        "host eval and host function passed into sandbox context",
+        "constructor stringification leaks class source code",
+        "class tag probe fails on object prototype toString",
+        "bytecode level throw aborts page initialization",
+        "document is not defined raised from eval frames",
+        "host eval and host function passed into sandbox",
+        "indirect eval payload resolves against host global",
+        "object prototype toString class tag probe fails",
+        "page aborts during init with bytecode throw"
+      ],
+      "avoid": [
+        "do not stub the DOM piecemeal in a bare vm context",
+        "do not assign proxies to getter-only globals like navigator",
+        "do not install a Function shim without rebinding prototype",
+        "do not chase divergent digits before ruling out random IVs"
+      ],
+      "first_moves": [
+        "run the real page markup natively in a DOM implementation with intercepted resources",
+        "capture ground truth by serving an instrumented script copy via debug-protocol override",
+        "diff instruction and decoded-constant streams between environments",
+        "run the local oracle twice to classify each divergence as random or gated"
+      ],
+      "hook_presets": []
+    },
+    {
+      "id": "short_ttl_inline_proxy",
+      "playbook": "playbooks/short-ttl-inline-proxy.md",
+      "stage": "replay",
+      "signals": [
+        "immediate token replay returns 200 but delayed replay returns 403",
+        "structurally valid local tokens fail validation",
+        "token embeds generation timestamp"
+      ],
+      "avoid": [
+        "do not conclude the local token is invalid when it expired in transit",
+        "do not build two-process token handoff pipelines for short-TTL tokens",
+        "do not test TTL with delayed replays only"
+      ],
+      "first_moves": [
+        "probe TTL with immediate versus delayed replay of one captured token",
+        "move the HTTP send into the harness interceptor as a Promise-based proxy",
+        "switch the per-page user-agent inside the proxy",
+        "collect page data from the interceptor capture array"
+      ],
+      "hook_presets": []
+    },
+    {
+      "id": "accepted_response_hidden_dom",
+      "playbook": "playbooks/accepted-response-hidden-dom.md",
+      "stage": "runtime",
+      "signals": [
+        "network contract accepted but browser values scrambled",
+        "response payload contains display fragments or render data",
+        "page hides one class or subtree after response",
+        "visible order does not match raw dom order"
+      ],
+      "avoid": [
+        "do not re-solve transport that is already accepted"
+      ],
+      "first_moves": [
+        "capture the accepted response and the post-render DOM",
+        "diff raw DOM order against visible order"
+      ],
+      "hook_presets": []
+    },
+    {
+      "id": "decoy_page_hidden_token_gate",
+      "playbook": "playbooks/decoy-page-request-hidden-token-gate.md",
+      "stage": "runtime",
+      "signals": [
+        "first page works but later pages fail with token error",
+        "inline code requests one simple endpoint yet success implies hidden state",
+        "tempting helper field never regains parity alone"
+      ],
+      "avoid": [
+        "do not treat the visible helper as the protected contract"
+      ],
+      "first_moves": [
+        "capture the failing later-page request",
+        "hunt the second hidden token contract in network truth"
+      ],
+      "hook_presets": [
+        "cookie-write"
+      ]
+    },
+    {
+      "id": "embedded_runtime_font_mapping",
+      "playbook": "playbooks/embedded-runtime-font-mapping.md",
+      "stage": "recover",
+      "signals": [
+        "request accepted but values encoded through embedded font",
+        "response includes woff ttf or base64 font blobs",
+        "each page carries a fresh font",
+        "glyphs must be mapped back to digits",
+        "values encoded through embedded font",
+        "woff font blobs in response",
+        "page-local glyphs back into digits"
+      ],
+      "avoid": [
+        "do not reuse one static glyph map across pages"
+      ],
+      "first_moves": [
+        "extract the per-page font",
+        "rebuild the glyph-to-digit cmap"
+      ],
+      "hook_presets": []
+    },
+    {
+      "id": "fresh_reload_seeded_signer_ladder",
+      "playbook": "playbooks/fresh-reload-seeded-signer-step-key-ladder.md",
+      "stage": "runtime",
+      "signals": [
+        "one accepted request reveals next-stage key material",
+        "signer seeded by fresh runtime state like url and timestamp",
+        "reruns without clean reload produce misleading captures",
+        "previous stage output is the raw key candidate"
+      ],
+      "avoid": [
+        "do not diff captures from non-reloaded sessions"
+      ],
+      "first_moves": [
+        "hard-reload between every capture",
+        "treat each stage output as the next key candidate"
+      ],
+      "hook_presets": []
+    },
+    {
+      "id": "grid_challenge_template_matching",
+      "playbook": "playbooks/grid-challenge-template-matching.md",
+      "stage": "replay",
+      "signals": [
+        "challenge image split into fixed grid like 3x3",
+        "endpoint returns image plus targets or click instructions",
+        "blocked by cell selection not crypto",
+        "each cell has one prominent glyph"
+      ],
+      "avoid": [
+        "do not chase a signer that does not exist"
+      ],
+      "first_moves": [
+        "slice the grid into cells",
+        "template-match glyphs to targets with minimal cost"
+      ],
+      "hook_presets": []
+    },
+    {
+      "id": "iterative_script_warmup",
+      "playbook": "playbooks/iterative-script-warmup-same-endpoint.md",
+      "stage": "runtime",
+      "signals": [
+        "first response from stable endpoint is javascript not data",
+        "running the returned script writes a cookie and the page retries",
+        "older writeups mention a second endpoint that now 404s"
+      ],
+      "avoid": [
+        "do not assume the script response is only a hint"
+      ],
+      "first_moves": [
+        "execute the warmup script chain",
+        "re-request the same endpoint after each step"
+      ],
+      "hook_presets": [
+        "cookie-write"
+      ]
+    },
+    {
+      "id": "lenient_verify_strict_data_gate",
+      "playbook": "playbooks/lenient-verify-data-gate.md",
+      "stage": "replay",
+      "signals": [
+        "verify endpoint reports partial failure or noisy status",
+        "downstream data endpoint is the real acceptance oracle",
+        "verification response lags the data response"
+      ],
+      "avoid": [
+        "do not tune the solver against the noisy verify response"
+      ],
+      "first_moves": [
+        "gate acceptance on the data endpoint only"
+      ],
+      "hook_presets": []
+    },
+    {
+      "id": "mobile_shell_api_pivot",
+      "playbook": "playbooks/mobile-shell-api-pivot.md",
+      "stage": "locate",
+      "signals": [
+        "desktop page intermittently triggers bot checks",
+        "mobile or app headers return a shell page with root node",
+        "shell references one large umi webpack or route bundle"
+      ],
+      "avoid": [
+        "do not keep fighting the unstable desktop HTML"
+      ],
+      "first_moves": [
+        "switch request profile to mobile app headers",
+        "recover the stable JSON API behind the shell"
+      ],
+      "hook_presets": []
+    },
+    {
+      "id": "patched_runtime_digest_branch",
+      "playbook": "playbooks/patched-runtime-digest-branch.md",
+      "stage": "runtime",
+      "signals": [
+        "digest helper has familiar name but standard output does not match browser",
+        "external bundle installs the digest helper",
+        "token equals digest of server time and page",
+        "browser output explained by few patch points"
+      ],
+      "avoid": [
+        "do not assume the familiar name means the standard algorithm"
+      ],
+      "first_moves": [
+        "capture browser digest output for fixed inputs",
+        "diff against standard library to locate patch points"
+      ],
+      "hook_presets": []
+    },
+    {
+      "id": "same_page_prior_round_replay",
+      "playbook": "playbooks/same-page-prior-round-signer-replay.md",
+      "stage": "replay",
+      "signals": [
+        "first request reproducible but later requests drift",
+        "same helper source runs every round yet outputs diverge",
+        "bootstrap endpoint returns per-round state",
+        "helper is stateful across rounds"
+      ],
+      "avoid": [
+        "do not treat the signer as stateless per request"
+      ],
+      "first_moves": [
+        "replay earlier rounds inside the same page-state timeline"
+      ],
+      "hook_presets": []
+    }
+  ]
+}

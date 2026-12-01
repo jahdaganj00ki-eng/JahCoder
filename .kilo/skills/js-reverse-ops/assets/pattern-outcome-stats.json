@@ -1,0 +1,184 @@
+{
+  "schema": "js-reverse-ops-pattern-outcome-stats-v2",
+  "updated_at": "2026-11-28T02:00:00.000Z",
+  "stats": {
+    "env_gated_crypto_differential": {
+      "applied": 15,
+      "solved": 15,
+      "failed": 0,
+      "partial": 0,
+      "last_outcome": "solved",
+      "last_verified": "2026-11-09T12:00:00.000Z",
+      "notes": [
+        "topics 26/28/24 stable totals",
+        "MCP pairing validation run",
+        "gym validation",
+        "spiderbuf c14 external corpus: webcrack + AES-CBC(SHA256(UA)[:16]) chain",
+        "topic 31 WASM S-box env gating",
+        "topic 31 CLOSED pure-algorithm: verbatim Node WASM + K/E stubs, M12 hook-self-poisoning resolved via E5=0"
+      ],
+      "source": "organic"
+    },
+    "jsdom_native_vm_differential": {
+      "applied": 6,
+      "solved": 6,
+      "failed": 0,
+      "partial": 0,
+      "last_outcome": "solved",
+      "last_verified": "2026-09-20T08:29:58.678Z",
+      "notes": [
+        "topic 30 custom bytearray VM, full-page verbatim",
+        "topic 30 IsHTMLDDA",
+        "spiderbuf full corpus",
+        "spiderbuf c01 closed pure-HTTP (3-step cookie/link chain, Pix1 avg matched)"
+      ],
+      "source": "organic"
+    },
+    "short_ttl_inline_proxy": {
+      "applied": 2,
+      "solved": 2,
+      "failed": 0,
+      "partial": 0,
+      "last_outcome": "solved",
+      "last_verified": "2026-09-20T06:16:49.840Z",
+      "notes": [],
+      "source": "organic"
+    },
+    "xhr_open_url_rewrite_runtime_replay": {
+      "applied": 2,
+      "solved": 2,
+      "failed": 0,
+      "partial": 0,
+      "last_outcome": "solved",
+      "last_verified": "2026-09-20T06:16:49.894Z",
+      "notes": [],
+      "source": "organic"
+    },
+    "patched_runtime_digest_branch": {
+      "applied": 1,
+      "solved": 1,
+      "failed": 0,
+      "partial": 0,
+      "last_outcome": "solved",
+      "last_verified": "2026-09-20T06:16:49.921Z",
+      "notes": [],
+      "source": "organic"
+    },
+    "fetch_domain_in_target_trace": {
+      "applied": 3,
+      "solved": 3,
+      "failed": 0,
+      "partial": 0,
+      "last_outcome": "solved",
+      "last_verified": "2026-11-09T12:00:00.000Z",
+      "notes": [
+        "topic 31: plaintext format recovered (CALL trace inside JSVMP via response rewrite)",
+        "observer-free: zero globals touched, loader detection bypassed (contrast M12)",
+        "productized as scripts/sample_via_fetch_injection.js"
+      ],
+      "source": "organic"
+    },
+    "wasm_verbatim_stub_replay": {
+      "applied": 1,
+      "solved": 1,
+      "failed": 0,
+      "partial": 0,
+      "last_outcome": "solved",
+      "last_verified": "2026-11-09T12:00:00.000Z",
+      "notes": [
+        "topic 31: embedded WASM VM never reversed; encrypt(inPtr,inLen,outPtr) verbatim",
+        "K0-K19/E0-E15 stub contract + aes_init once; 5/5 pages 200 zero-browser",
+        "single-stub brute force against genuine token prefix recovers poisoned state (M12)"
+      ],
+      "source": "organic"
+    },
+    "header_fingerprint_bound_token": {
+      "applied": 4,
+      "solved": 4,
+      "failed": 0,
+      "partial": 0,
+      "last_outcome": "solved",
+      "last_verified": "2026-11-09T13:30:00.000Z",
+      "notes": [
+        "spiderbuf c14 closed pure-HTTP: decoy-token gate + header-fp binding",
+        "sec-ch-ua-full-version-list (high-entropy hint) was the decisive header",
+        "fresh synthetic analytics-cookie timestamps pass; stale ones degrade",
+        "Invalid Token vs Invalid Fingerprint bisects the failing layer in one request",
+        "method: references/header-fingerprint-tokens.md",
+        "round-2: full header-set recipe reused across 12 spiderbuf challenges — c10 jsl_clearance, c11 dual-signature, c12 double-layer AES all pure-HTTP"
+      ],
+      "source": "organic"
+    },
+    "fallback_data_gate": {
+      "applied": 6,
+      "solved": 5,
+      "failed": 0,
+      "partial": 1,
+      "last_outcome": "solved",
+      "last_verified": "2026-11-09T14:30:00.000Z",
+      "notes": [
+        "spiderbuf round-2: 13/14 challenges re-closed pure-HTTP (c01-c05, c07-c13 exact-match)",
+        "c06: signture (misspelled field) + md5 sep \"spiderbuf\" recovered via runtime string-array eval",
+        "one dataset/verify desync case recorded as partial (server-side)",
+        "M13: 200-with-static-data across signature variants = decoy dataset, not a pass",
+        "gym flavor m13 added (10 flavors); generic solver learned decoy->helper-oracle sweep"
+      ],
+      "source": "organic"
+    },
+    "aggregation_space_enumeration": {
+      "applied": 3,
+      "solved": 3,
+      "failed": 0,
+      "partial": 0,
+      "last_outcome": "solved",
+      "last_verified": "2026-11-09T15:00:00.000Z",
+      "notes": [
+        "M14: pipeline verified but verify rejects -> enumerate column x filter x sum/mean x derived",
+        "cases: (reads+comments)/2 mean; currency=USD AND memory>16GB mean; (cpc^vol)/100 MEAN not sum",
+        "rule: aggregate over what the DOM renders, not the raw JSON"
+      ],
+      "source": "organic"
+    },
+    "cf_gate_triage": {
+      "applied": 18,
+      "solved": 15,
+      "failed": 2,
+      "partial": 1,
+      "last_outcome": "solved",
+      "last_verified": "2026-11-17T12:00:00.000Z",
+      "notes": [
+        "L0-L3b ladder + marker table productized as scripts/cf_gate_triage.js (mock-tested)",
+        "cf_clearance lifecycle: pool by (host, proxy), ~20min TTL, invalidate on cf-mitigated",
+        "cfsolve evaluated as L2/L2b request-level acquisition (sudden-death risk: maintainer retired)",
+        "gym flavor behavior_telemetry: real-async-jitter accepted, uniform synchronous forgeries rejected",
+        "captcha-family dimension: component-level markers, multi-family arrays, live-tested (hcaptcha demo, recaptcha demo page); bare-word markers rejected after a live false positive",
+        "recaptcha rung live-verified END-TO-END: official demo 3/4, real g-recaptcha-response token, OIV7 fallback exercised; mac-arm64 driver traps recorded in verify_recaptcha_capability.py",
+        "cfsolve rung live-verified: L2 solved via proxy w/ safari profile; DISCOVERY: cf_clearance is TLS-stack-bound (curl_cffi replay rejected 403) — pool key must include client stack",
+        "L1 closed end-to-end: stockx triaged L1 -> curl_cffi chrome upgrade -> 200; depop stayed 403 (residential-IP rung untested)",
+        "L2b turnstile acquisition live-verified: cfsolve 3-pass solve, real token, wrong-sitekey 400 confirmed; verify_cf_solve_capability.sh productized (self-tested)",
+        "ecosystem re-scan 2026-11-21: PyPasser absorbed+live-verified (gt4 wire 2.6s, recaptcha-v3 anchor forge 0.9s) — v3 reclassified score-gate, gt4 reclassified protocol-gate; playwright-captcha evaluated WEAKER than own stack (turnstile=click vs request-level; recaptcha=paid-API-only vs own CV); cfsolve grew 791->864 stars",
+        "dep-health round: curl_cffi 0.13->0.17 verified chain-identical (c14 CPC 34.14 both) then rolled back to 0.13 (yfinance pins <0.14); got-scraping (Node) live-403 on both L1 targets — Node lacks an L1 impersonation client; stockx L1 case EXPIRED site-side within 2 days (passive gates drift, re-triage before reuse)",
+        "pyv8c absorbed as execution rung #3 (live-probed: all recorded jsdom gap checks passed in one shot — doc.all IsHTMLDDA, native-masked ctors, eval-this, plugins, Worker/WS); V8-Inspector-in-sandbox closes the debug/deliver context gap",
+        "iv8 absorbed as third execution option (live-probed: full calibration card green + API-access chain logging, logical time, netLog, hookNative verified); selection guide pyv8c-vs-iv8 recorded",
+        "iv8 WEAPONIZED on real obfuscated target: probe sequence + POST contract auto-extracted from one debug run (435k access-log lines + netLog) vs previous webcrack+manual; pyv8c Inspector claim corrected to documented-not-verified (sync_api lacks debugger entry)",
+        "hcaptcha RECLASSIFIED: passive/no-image flow is a PROTOCOL gate (5-request chain + verbatim HSW n-proof + motionData, no CV/service) — methodology absorbed from a field walkthrough; image-task path remains perception; previous blanket blocked-on-key premise was wrong",
+        "hcaptcha passive half-chain reproduced live: requests 1-3 exact (incl. byte-exact SRI), HSW runs in iv8 with PoW wasm decoding (access-log evidence); n unresolved pending env warm-up build — remaining work scoped (parent-page executor + canvas trace + getcaptcha)",
+        "hcaptcha HSW warm-up SOLVED via CircuitSavage/hcaptcha-hsj-hsw-reversed: HSWBridge.solve -> live 13k n in 0.5s (preconfigured jsdom env); getcaptcha 200 with challenge rotation — wire+n accepted, remaining gap precisely = realistic motionData (parent-page executor leg)",
+        "hcaptcha passive final leg bounded: 4/5 legs live (n via SDK 0.5s, wire accepted); passive pass NOT achieved — empty error-codes = scorer insufficiency; synthetic motionData (naive + 280pt bezier) both rejected; missing piece = genuine vmdata cross-consistency (parent-page executor); oracle route walls recorded (auth0 inverted-fingerprint rejection, iframe click routing)",
+        "hcaptcha passive completion matrix exhausted: href-bound n + 4 motionData variants all rejected identically (empty error-codes); no public parent-executor exists (verified CircuitSavage/QIN2DIM-all-tags/GitHub); remaining = build parent-manifest executor (jsdom+api.js+postMessage modeling) — dedicated-session work order recorded",
+        "2026-11-27 CF re-verification — L2 challenge: the stale 11-17 build failed 0/2 (CF build drift OBSERVED: probes 40->38, third response not complete, both exits); upstream 3d2f67e (11-26) rebuilt -> 5/5 cleared on two demo sites (+2 tool runs)",
+        "2026-11-27 — L1: curl_cffi upgrade 0/2 today (stockx, depop); the single 11-19 stockx pass had drifted. L2b: the evidence is on Cloudflare TEST sitekey (forced interaction) — production scoring unverified",
+        "RETRACTION: cf_clearance is bound to (exit IP, User-Agent), NOT the TLS stack — controlled re-test (no clearance 403 / wrong UA 403 / exact UA 200 on curl_cffi safari+chrome / other exit IP 403). The 11-19 TLS-stack claim was a hand-typed UA (Version/26.0 vs 26.6.3) -> recorded as misdiagnosis M15; scripts/cf_clearance_harvest.py productized",
+        "capability-truth gate claims downgraded on re-verification: cf L1 (level 1), turnstile (test key -> partial), recaptcha v3 (score never verified -> level 1), hcaptcha (pass not achieved -> level 1)",
+        "2026-11-27 first PRODUCTION-site L2 run (international court, public judgment PDFs): triage L2 correct; cfsolve 3d2f67e cleared in 14-27s (5/7 attempts, 2 early home-page timeouts were transient — 2/2 on retry); clearance replayed from curl_cffi; 6 PDFs complete (85/44/44/163/3/3 pages, lengths == content-length, qpdf clean on 5; 1 has 2 benign in-file stream warnings)",
+        "lessons: challenge rules can be path-scoped (harvest against a URL that IS challenged); cfsolve CLI saves binaries corrupted (text-decoded copy fails qpdf) — solve with cfsolve, download with a normal client; cf_clearance_harvest.py fixed twice on first real use (--json stdout pollution, body size via resp.text)",
+        "2026-11-27 browser-free audit tool (scripts/audit_browser_free.py): samples process tree + TCP table, FAIL on engine executable / automation flag / loopback peer, INCONCLUSIVE when the subject failed; production flow audited PASS (83 samples/25s, tree = solver + python, external 443 only); 3 independent runs, byte-identical PDFs each time. Found and fixed on first use: a subject dying on a network error had been reported PASS; report mixed with subject stderr -> --report file"
+      ],
+      "source": "organic"
+    }
+  },
+  "source_legend": {
+    "organic": "recorded at solve time by the working session",
+    "backfilled": "retroactively entered from historical solves (lower evidential weight)"
+  }
+}

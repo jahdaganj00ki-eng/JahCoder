@@ -1,0 +1,74 @@
+name: Public Release Check
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 20 is the floor the rest of the repo is checked on. 24 is a line webcrack's native
+        # part is built for (its engines field: Node 22 or 24), so the webcrack-backed
+        # string-table cases are real there. On 20 npm silently skips the optional
+        # dependency and those cases are skipped with that reason; everything else runs.
+        node-version: [20, 24]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python dependencies
+        # the cf_* tests need curl_cffi; without it three of them were skipped on every run.
+        # Into the Python that the step above put on PATH (the tests start `python3` by name)
+        run: |
+          python -m pip install -r requirements.txt
+          python3 -c "import curl_cffi, sys; print('curl_cffi', curl_cffi.__version__, 'on Python', sys.version.split()[0])"
+      - name: Install Node dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Run public release check
+        run: bash scripts/check_public_release.sh
+
+      - name: Extra syntax checks
+        # every script is also checked by tests/unit/scripts-syntax.test.js, in the test step below
+        run: |
+          node --check scripts/profile_page_family.js
+          node --check scripts/extract_iocs.js
+          node --check scripts/run_ast_pipeline.js
+
+      - name: Harness generator regression tests
+        # The generator is not in the public bundle (the export leaves it out): the test says so
+        # on stdout and exits 0 there, as the tests that need the workspace's material do. Until
+        # v1.10.2 this step discarded the output and could not fail
+        run: node scripts/test_scaffold_verbatim_harness.js
+
+      - name: Run public benchmarks
+        run: node scripts/run_public_benchmarks.js
+
+      - name: Trigger-description eval smoke
+        run: node scripts/run_trigger_evals.js
+
+      - name: Unit / property / integration tests
+        run: node --test tests/unit/*.test.js tests/property/*.test.js
+
+      - name: Scripts catalog is what the recorded evidence says
+        run: node scripts/generate_scripts_catalog.js --check
+
+      - name: Capability gym (M1-M8 end-to-end)
+        run: |
+          node scripts/gym_generate_targets.js --out gym-targets >/dev/null
+          node scripts/gym_run.js --targets gym-targets

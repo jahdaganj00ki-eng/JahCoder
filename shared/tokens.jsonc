@@ -1,0 +1,48 @@
+{
+  "$schema": "./tokens.schema.json",
+  "note": "Single Source of Design Tokens. Quelle: SPEC_DUAL_TARGET.md §5.1 (HSL -> HEX). Windows (Tokens.xaml) und Android (Tokens.kt) leiten sich hieraus ab.",
+  "color": {
+    "background":        { "hsl": "36 45% 98%", "hex": "#fcfaf8" },
+    "foreground":        { "hsl": "24 6% 17%",  "hex": "#2e2b29" },
+    "primary":           { "hsl": "60 5% 14%",  "hex": "#252522" },
+    "primaryForeground": { "hsl": "36 45% 98%", "hex": "#fcfaf8" },
+    "border":            { "hsl": "30 5% 93%",  "hex": "#eeedec" },
+    "borderStrong":      { "hsl": "30 9% 83%",  "hex": "#d8d4d0" },
+    "textPrimary":       { "hsl": "24 6% 17%",  "hex": "#2e2b29" },
+    "textSecondary":     { "hsl": "30 7% 24%",  "hex": "#413d39" },
+    "textTertiary":      { "hsl": "35 6% 38%",  "hex": "#67625b" },
+    "textMuted":         { "hsl": "37 5% 52%",  "hex": "#8b867e" },
+    "card":              { "hsl": "0 0% 100%",  "hex": "#ffffff" },
+    "surfacePrimary":    { "hsl": "36 45% 98%", "hex": "#fcfaf8" },
+    "surfaceSecondary":  { "hsl": "0 0% 100%",  "hex": "#ffffff" },
+    "surfaceTertiary":   { "hsl": "33 31% 94%", "hex": "#f4f0eb" },
+    "accent":            { "hsl": "33 31% 94%", "hex": "#f4f0eb" },
+    "muted":             { "hsl": "33 20% 87%", "hex": "#e4dfd7" },
+    "brandYellow":       { "hsl": "47 95% 49%", "hex": "#f4c006" },
+    "brandGreen":        { "hsl": "125 49% 50%", "hex": "#41be4b" },
+    "brandBlue":         { "hsl": "208 100% 58%","hex": "#299bff" },
+    "brandRed":          { "hsl": "2 86% 63%",  "hex": "#f25550" },
+    "brandTeal":         { "hsl": "179 58% 46%", "hex": "#31b9b7" },
+    "interactiveLink":   { "hsl": "208 77% 52%", "hex": "#268be3" },
+    "ring":              { "hsl": "208 77% 52%", "hex": "#268be3" },
+    "destructive":       { "hsl": "2 63% 54%",  "hex": "#d44540" },
+    "sidebarBackground": { "hsl": "36 45% 98%", "hex": "#fcfaf8" }
+  },
+  "font": {
+    "familyPrimary": "baselGrotesk",
+    "familySecondary": "inter",
+    "familyDisplay": "martina_plantijn",
+    "fallback": "ui-sans-serif, system-ui, sans-serif",
+    "baseSizePx": 16,
+    "baseLineHeightPx": 24
+  },
+  "layout": {
+    "sidebarWidthPx": 240,
+    "sidebarCollapsedPx": 50,
+    "headerHeightPx": 48,
+    "cookieBannerDesktop": { "w": 610, "h": 250 },
+    "cookieBannerMobile":  { "w": 380, "h": 334 },
+    "securityDialogDesktop": { "w": 448, "h": 374 },
+    "mobileViewport": { "w": 412, "h": 915 }
+  }
+}

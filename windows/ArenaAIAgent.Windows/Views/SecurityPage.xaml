@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="ArenaAIAgent.Windows.Views.SecurityPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid Background="{StaticResource BackgroundBrush}">
+        <Border Width="{StaticResource SecurityDialogWidth}"
+                Height="{StaticResource SecurityDialogHeight}"
+                HorizontalAlignment="Center" VerticalAlignment="Center"
+                Style="{StaticResource CardPanel}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <StackPanel Grid.Row="0" Padding="4">
+                    <TextBlock Text="Security Verification" FontSize="20" FontWeight="SemiBold" />
+                    <TextBlock Text="Please complete this quick security check to continue. This helps us keep the platform safe for everyone."
+                               TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" />
+                </StackPanel>
+                <!-- Turnstile (Cloudflare) — nicht umgehen (SPEC §5.2/§6). -->
+                <WebView2 x:Name="TurnstileWebView" Grid.Row="1" />
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

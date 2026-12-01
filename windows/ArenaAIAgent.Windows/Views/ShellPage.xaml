@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="ArenaAIAgent.Windows.Views.ShellPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:ArenaAIAgent.Windows.ViewModels"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid Background="{StaticResource BackgroundBrush}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition x:Name="SidebarColumn" Width="240" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar (SPEC §5.3: 240px fix, einklappbar auf 50px) -->
+        <Border Grid.Column="0" Background="{StaticResource BackgroundBrush}"
+                BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,1,0">
+            <StackPanel Padding="8" Spacing="4">
+                <Button Style="{StaticResource SidebarItemStyle}" Content="New Chat"
+                        AutomationProperties.Name="New Chat"
+                        Command="{x:Bind ViewModel.NavigateCommand}"
+                        CommandParameter="{x:Bind vm:ShellRoute.Agent}" />
+                <Button Style="{StaticResource SidebarItemStyle}" Content="Leaderboard"
+                        AutomationProperties.Name="Leaderboard"
+                        Command="{x:Bind ViewModel.NavigateCommand}"
+                        CommandParameter="{x:Bind vm:ShellRoute.Leaderboard}" />
+                <Button Style="{StaticResource SidebarItemStyle}" Content="Search"
+                        AutomationProperties.Name="Search"
+                        Command="{x:Bind ViewModel.NavigateCommand}"
+                        CommandParameter="{x:Bind vm:ShellRoute.History}" />
+                <Button Style="{StaticResource SidebarItemStyle}" Content="See more"
+                        AutomationProperties.Name="See more" />
+                <Border Style="{StaticResource CardPanel}" Margin="0,16,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Unlock more with Arena" FontWeight="SemiBold" />
+                        <Button Style="{StaticResource PrimaryButton}" Content="Sign up for free" Margin="0,8,0,0" />
+                    </StackPanel>
+                </Border>
+                <Button Style="{StaticResource SidebarItemStyle}" Content="Cookies"
+                        AutomationProperties.Name="Cookies" />
+                <Button Style="{StaticResource SidebarItemStyle}" Content="Log In"
+                        AutomationProperties.Name="Log In" />
+            </StackPanel>
+        </Border>
+
+        <!-- Content + Overlays -->
+        <Grid Grid.Column="1">
+            <Frame x:Name="ShellContentFrame" />
+
+            <!-- Cookie-Consent (SPEC §5.4: 610x250 fix) -->
+            <Border x:Name="CookieBanner"
+                    Width="{StaticResource CookieBannerDesktopWidth}"
+                    Height="{StaticResource CookieBannerDesktopHeight}"
+                    HorizontalAlignment="Center" VerticalAlignment="Center"
+                    Style="{StaticResource CardPanel}"
+                    Visibility="{x:Bind ViewModel.ShowCookieBanner, Mode=OneWay, Converter={StaticResource BoolToVis}}">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="This website uses cookies" FontWeight="SemiBold" />
+                    <TextBlock TextWrapping="Wrap"
+                               Text="We use cookies to personalize content and ads, provide social media features, and analyze our traffic. We also share information about your use of our site with our analytics partners."
+                               Foreground="{StaticResource TextSecondaryBrush}" />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Content="Manage Cookies" />
+                        <Button Content="Accept Cookies" Style="{StaticResource PrimaryButton}"
+                                Command="{x:Bind ViewModel.AcceptCookiesCommand}" />
+                        <Button Content="Close" Command="{x:Bind ViewModel.AcceptCookiesCommand}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Page>

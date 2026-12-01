@@ -1,0 +1,186 @@
+{
+  "schema": "js-reverse-ops-obfuscation-family-signatures-v1",
+  "note": "Lexical signatures distilled from solved targets (sanitized). Detection is evidence for routing, not proof; always confirm at runtime.",
+  "families": [
+    {
+      "id": "jsvmpzl_vm",
+      "label": "jsvmpzl-style commercial JSVMP (v1.5.x observed)",
+      "markers": [
+        "p.v=p.apply",
+        "cilame_call",
+        "!c;)try{h[n[o++]]",
+        "function p(n,o,u,t,i,h,c,f,s,r,a)"
+      ],
+      "markers_regex": [
+        "vmpzl:ver"
+      ],
+      "capability_hint": "verbatim execution + interpreter-catch hook; opcode restoration only if verbatim is blocked"
+    },
+    {
+      "id": "eval_packer_base85",
+      "label": "eval(packer(base85)) bootstrap",
+      "markers": [
+        "eval(function(p,a,c,k,e,d)",
+        "return p}("
+      ],
+      "markers_regex": [
+        "eval\\(function\\(p,a,c,k,e,d\\)"
+      ],
+      "capability_hint": "decode_eval_wrapper.js first-layer peel, then re-triage"
+    },
+    {
+      "id": "opaque_predicate_bloat",
+      "label": "opaque-predicate bloat (Math-typeof chains)",
+      "markers": [
+        "typeof Math===\"number\"?(Math*",
+        "%476)+85)%476"
+      ],
+      "markers_regex": [
+        "typeof\\s+\\w+\\s*===\\s*['\"]number['\"]\\s*\\?\\s*\\(\\w+\\s*[*^+]"
+      ],
+      "capability_hint": "predicates are always-true noise; locate real statements, prefer verbatim"
+    },
+    {
+      "id": "string_array_rotation",
+      "label": "obfuscator.io-style string array with rotation",
+      "markers": [
+        "_0x",
+        "push(shift())",
+        "parseInt(_0x"
+      ],
+      "markers_regex": [
+        "_0x[a-f0-9]{4,}"
+      ],
+      "capability_hint": "recover_string_table.js FIRST (webcrack as a library, an optional dependency: handles rc4, flatten and proxy-function variants); decode_string_array_runtime.js for plain/base64 tables without it; then AST pipeline"
+    },
+    {
+      "id": "env_gated_constants",
+      "label": "environment-gated constant tables",
+      "markers": [
+        "[native code] comparisons on constructors",
+        "typeof require==="
+      ],
+      "markers_regex": [
+        "\\[native code\\]",
+        "typeof\\s+require\\s*==="
+      ],
+      "capability_hint": "env-gated-crypto playbook; verbatim sandbox + calibration oracle"
+    },
+    {
+      "id": "timer_selfcheck_shell",
+      "label": "timer-driven self-check shells",
+      "markers": [
+        "setInterval(",
+        "Error('probe')",
+        "URIError"
+      ],
+      "markers_regex": [
+        "setInterval\\(\\s*\\w+\\s*,\\s*\\d{3,4}\\s*\\)"
+      ],
+      "capability_hint": "real timers + uncaughtException no-ops (recipe card 4, pattern M3)"
+    },
+    {
+      "id": "huffman_window_encoding",
+      "label": "Huffman-coded token with sliding-window counter packets",
+      "markers": [
+        "char/frequency/left/right strings in bundle",
+        "f1,<data> f2,<data> counter pairs",
+        "0b + padEnd literal trick"
+      ],
+      "markers_regex": [
+        "charCodeAt.*frequency|frequency.*charCodeAt"
+      ],
+      "capability_hint": "token is base64(A-segment)|windows(B-segment); extract the tree builder and window encoder verbatim"
+    },
+    {
+      "id": "rsa_chained_token",
+      "label": "RSA-encrypted token bound to path/time/page",
+      "markers": [
+        "setPublic",
+        "BigInteger",
+        "encrypted string ~172 chars base64"
+      ],
+      "markers_regex": [
+        "setPublic|new\\s+BigInteger|RSAKey"
+      ],
+      "capability_hint": "page-computed signature; inline-proxy delivery, page must compute per request"
+    },
+    {
+      "id": "webpack_module_bundle",
+      "label": "webpack/browserify module bundle",
+      "markers": [
+        "__webpack_require__",
+        "webpackBootstrap",
+        "module.exports"
+      ],
+      "markers_regex": [
+        "__webpack_require__\\(|webpackBootstrap"
+      ],
+      "capability_hint": "extract the signer module via module map; deobfuscate-mcp-style module DB helps"
+    },
+    {
+      "id": "custom_bytearray_vm",
+      "label": "custom bytecode-array JSVMP (decimal opcode array + switch dispatch)",
+      "markers": [
+        "not a function: undefined ip=",
+        "case 182:case 227:break;",
+        "I.pop()].sp"
+      ],
+      "markers_regex": [
+        "E\\[C\\+\\]\\]=.{0,20}break;case\\s+\\d+",
+        "ip=\\d+",
+        "\\]\\}\\(\\);.{0,50}$"
+      ],
+      "capability_hint": "verbatim full-page (jsdom) preferred; interpreter carries its own ip in error messages — hook the outer catch for swallowed-exception logging"
+    },
+    {
+      "id": "random_named_challenge_js",
+      "label": "random-named per-challenge scripts",
+      "markers": [],
+      "markers_regex": [
+        "static/js/[a-z0-9]{6,8}\\.min\\.js"
+      ],
+      "capability_hint": "per-challenge random script name — fetch the live src via CDP DOM (never guess); webcrack-first"
+    },
+    {
+      "id": "cryptojs_passphrase_kdf",
+      "label": "CryptoJS passphrase-mode ciphertext",
+      "markers": [
+        "U2FsdGVkX1",
+        "CryptoJS.AES.decrypt(cipher, stringKey)"
+      ],
+      "markers_regex": [
+        "U2FsdGVkX1"
+      ],
+      "capability_hint": "OpenSSL format: b64(Salted__+8B salt+ct); EVP_BytesToKey(md5, passphrase, salt) -> key+iv; pure-python repro (no cryptojs needed)"
+    },
+    {
+      "id": "jd_rac_h5st",
+      "label": "JD risk-control h5st family (js-security-v3-rac)",
+      "markers": [
+        "function _4bbb9(s){var o='';",
+        "h5st"
+      ],
+      "markers_regex": [
+        "charCodeAt\\(i\\+\\+\\)[^}]{0,40}\\^47",
+        "webcontainer/main/js-security-v3-rac"
+      ],
+      "capability_hint": "served GZIP over .js URL (decode before analysis); string table via charcode XOR 47 with # escape; h5st signer entry; locate-then-verbatim (full solve requires authorized account scope)"
+    },
+    {
+      "id": "wasm_embedded_vm",
+      "label": "WASM with embedded virtual machine (double-layer obfuscation)",
+      "markers": [
+        "WebAssembly.instantiate",
+        "aes_init",
+        "get_encrypt"
+      ],
+      "markers_regex": [
+        "WASM_B6[48]",
+        "func\\s*\\(;\\d+;\\)\\s*\\(type\\s*\\d+\\)\\s*\\(param\\s*i32\\s+i32\\s+i32\\).*\\(local\\s+i32\\s+i32\\s+i32",
+        "\\\\(import \"js\" \"K0\""
+      ],
+      "capability_hint": "outer WASM contains a VM interpreter (func with many locals, called repeatedly by aes_init/encrypt drivers); actual crypto runs as VM bytecode — BUT the VM never needs reversing: run the module verbatim in Node with reconstructed import stubs (topic-31 proof: encrypt(inPtr,inLen,outPtr) -> base64 token). Recover (a) plaintext format by injecting a CALL-trace into the loader's own JS via Fetch-domain interception, (b) true K/E stub values WITHOUT wrapping WebAssembly.instantiate (wrap = detected = poisoned stubs, see M12 — recover by brute-forcing one suspect stub against a genuine token prefix). aes_init consumes K/E once; E-all-zero is the real-browser state in the recorded case."
+    }
+  ]
+}
