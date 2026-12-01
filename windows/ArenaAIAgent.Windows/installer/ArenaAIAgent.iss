@@ -7,7 +7,7 @@
 #define MyAppExe "ArenaAIAgent.Windows.exe"
 
 [Setup]
-AppId={{8F3A6C2E-1B2D-4E5A-9C3B-7A1D2E4F6B90}
+AppId={8F3A6C2E-1B2D-4E5A-9C3B-7A1D2E4F6B90}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppPublisher=Arena AI Agent
