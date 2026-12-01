@@ -75,7 +75,7 @@ jobs:
           dotnet build windows/ArenaAIAgent.Windows/ArenaAIAgent.Windows.csproj -c Release -p:Platform=x64 -p:RuntimeIdentifier=win-x64 -p:GenerateAppxPackageOnBuild=true -p:AppxBundle=Never -p:AppxPackage=true --no-restore
       - name: Publish (unpackaged, self-contained portable exe)
         shell: pwsh
-        run: dotnet publish windows/ArenaAIAgent.Windows/ArenaAIAgent.Windows.csproj -c Release -p:Platform=x64 -p:RuntimeIdentifier=win-x64 -p:WindowsPackageType=None -p:SelfContained=true -o windows/ArenaAIAgent.Windows/publish/win-x64
+        run: dotnet publish windows/ArenaAIAgent.Windows/ArenaAIAgent.Windows.csproj -c Release -p:Platform=x64 -p:RuntimeIdentifier=win-x64 -p:WindowsPackageType=None -p:SelfContained=true -p:WindowsAppSDKSelfContained=true -o windows/ArenaAIAgent.Windows/publish/win-x64
       - name: Install Inno Setup
         shell: pwsh
         run: |
