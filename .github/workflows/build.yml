@@ -76,7 +76,9 @@ jobs:
         run: |
           $msix = Get-ChildItem -Path windows/ArenaAIAgent.Windows -Recurse -Filter *.msix | Select-Object -First 1
           if (-not $msix) { throw "Kein MSIX erzeugt." }
-          signtool sign /fd SHA256 /f windows/ArenaAIAgent.Windows/test-signing.pfx /p arenaTest $msix.FullName
+          $st = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin" -Recurse -Filter signtool.exe | Where-Object { $_.FullName -match '\\x64\\' } | Select-Object -First 1
+          if (-not $st) { throw "signtool.exe nicht gefunden." }
+          & $st.FullName sign /fd SHA256 /f windows/ArenaAIAgent.Windows/test-signing.pfx /p arenaTest $msix.FullName
       - uses: actions/upload-artifact@v4
         with:
           name: windows-msix
