@@ -96,8 +96,6 @@ jobs:
           $pfx = "windows/ArenaAIAgent.Windows/test-signing.pfx"
           & $st.FullName sign /fd SHA256 /f $pfx /p arenaTest "windows\ArenaAIAgent.Windows\publish\win-x64\ArenaAIAgent.Windows.exe"
           & $st.FullName sign /fd SHA256 /f $pfx /p arenaTest "windows\ArenaAIAgent.Windows\installer-out\ArenaAIAgent-Setup.exe"
-          $msix = Get-ChildItem -Path windows/ArenaAIAgent.Windows -Recurse -Filter *.msix | Select-Object -First 1
-          if ($msix) { & $st.FullName sign /fd SHA256 /f $pfx /p arenaTest $msix.FullName }
       - uses: actions/upload-artifact@v4
         with:
           name: windows-setup
