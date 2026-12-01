@@ -141,8 +141,10 @@ jobs:
           else
             TAG="ci-${GITHUB_RUN_ID}"; PREREL="--prerelease"
           fi
-          (cd dist/portable && zip -r ../ArenaAIAgent-Windows-x64.zip .)
-          gh release create "$TAG" dist/*.msix dist/*.exe dist/*.zip $PREREL \
+          (cd dist/portable && zip -r ../ArenaAIAgent-Windows-x64.zip . >/dev/null)
+          MSIX=$(find dist -name '*.msix' | head -1)
+          EXE=$(find dist -name 'ArenaAIAgent-Setup.exe' | head -1)
+          gh release create "$TAG" "$MSIX" "$EXE" dist/ArenaAIAgent-Windows-x64.zip $PREREL \
             --title "ArenaAIAgent $TAG" \
             --notes "Automatischer Build $TAG (commit ${GITHUB_SHA:0:7})" \
             || echo "Release $TAG existiert bereits"
