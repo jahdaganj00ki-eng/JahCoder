@@ -61,19 +61,22 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
-      - name: Install WinApp CLI
-        run: dotnet tool install --global winapp
       - name: "Generate test certificate (D6: test signing now)"
-        run: winapp cert generate --output windows/ArenaAIAgent.Windows/test-signing.pfx
+        shell: pwsh
+        run: |
+          $cert = New-SelfSignedCertificate -Type Custom -Subject "CN=ArenaAIAgent" -CertStoreLocation "Cert:\CurrentUser\My" -KeyExportPolicy Exportable -KeySpec Signature -KeyUsage DigitalSignature -HashAlgorithm SHA256
+          $pwd = ConvertTo-SecureString -String "arenaTest" -Force -AsPlainText
+          Export-PfxCertificate -Cert $cert -FilePath windows/ArenaAIAgent.Windows/test-signing.pfx -Password $pwd
       - name: Restore + Build (with MSIX packaging)
         run: |
           dotnet restore windows/ArenaAIAgent.Windows/ArenaAIAgent.Windows.csproj
           dotnet build windows/ArenaAIAgent.Windows/ArenaAIAgent.Windows.csproj -c Release -p:Platform=x64 -p:RuntimeIdentifier=win-x64 -p:GenerateAppxPackageOnBuild=true -p:AppxBundle=Never -p:AppxPackage=true --no-restore
       - name: Sign (test)
+        shell: pwsh
         run: |
           $msix = Get-ChildItem -Path windows/ArenaAIAgent.Windows -Recurse -Filter *.msix | Select-Object -First 1
           if (-not $msix) { throw "Kein MSIX erzeugt." }
-          winapp sign --input $msix.FullName --certificate windows/ArenaAIAgent.Windows/test-signing.pfx
+          signtool sign /fd SHA256 /f windows/ArenaAIAgent.Windows/test-signing.pfx /p arenaTest $msix.FullName
       - uses: actions/upload-artifact@v4
         with:
           name: windows-msix
