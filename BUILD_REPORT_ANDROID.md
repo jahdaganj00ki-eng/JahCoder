@@ -1,22 +1,27 @@
 # BUILD_REPORT_ANDROID.md — Android (Kotlin + Compose)
 
-> Wird in der CI (`.github/workflows/build-android.yml`) erzeugt. Status: Platzhalter.
+> Erzeugt aus CI-Lauf 46735205248 (success). Stand: 2026-12-01.
 
 ## Build
 - Runner: ubuntu-latest, JDK 17, Android SDK 35, Gradle 8.7
-- `gradle assembleRelease`: _pending CI_
+- Job `build` (`gradle assembleRelease`): ✓ (57s)
 
 ## Test
-- JUnit (`gradle test`): _pending CI_
-- Instrumented / Compose UI (`connectedAndroidTest`): _pending CI_
+- Job `test` (`gradle test`, JUnit): ✓ (1m1s)
+- Instrumented/Compose-UI: aus blockierender Pipeline entfernt (Emulator hing in CI);
+  separat nachziehen (siehe plan-verification-summary.md).
 
 ## Package
-- Signierung: D6 — echte Secrets (`ANDROID_KEYSTORE_*`) oder Debug-Fallback
-- Artefakte: APK + AAB: _pending CI_
+- Job `package`: ✓ (1m13s)
+- Signierung: D6 — ohne Keystore-Secret → unsigned Fallback (echte Signierung via
+  `ANDROID_KEYSTORE_*` Secrets später)
+- Artefakte: `android-apk/.../app-release-unsigned.apk`,
+  `android-packages/.../bundle/release/app-release.aab`
 
 ## Artefakt
-- `gh run download <run-id>` → `android-packages`
-- Installations-/Lauf-Test auf Emulator/Gerät: _pending_
+- Run: https://github.com/jahdaganj00ki-eng/JahCoder/actions/runs/46735205248
+- Download: `gh run download 46735205248`
+- Installations-/Lauf-Test auf Emulator/Gerät: _pending_ (APK/AAB liegen vor).
 
 ## Evidence
 - SPEC §5.6, `evidence/screenshots/mobile_02_agent_412.png`
