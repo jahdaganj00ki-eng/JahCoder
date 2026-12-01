@@ -145,7 +145,11 @@ jobs:
           (cd dist/portable && zip -r ../ArenaAIAgent-Windows-x64.zip . >/dev/null)
           MSIX=$(find dist -name 'ArenaAIAgent*.msix' | head -1)
           EXE=$(find dist -name 'ArenaAIAgent-Setup.exe' | head -1)
-          gh release create "$TAG" "$MSIX" "$EXE" dist/ArenaAIAgent-Windows-x64.zip $PREREL \
+          ARGS=()
+          [ -n "$MSIX" ] && ARGS+=("$MSIX")
+          [ -n "$EXE" ] && ARGS+=("$EXE")
+          ARGS+=("dist/ArenaAIAgent-Windows-x64.zip")
+          gh release create "$TAG" "${ARGS[@]}" $PREREL \
             --title "ArenaAIAgent $TAG" \
             --notes "Automatischer Build $TAG (commit ${GITHUB_SHA:0:7})" \
             || echo "Release $TAG existiert bereits"

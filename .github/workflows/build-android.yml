@@ -138,7 +138,10 @@ jobs:
           fi
           APK=$(find dist -name '*.apk' | head -1)
           AAB=$(find dist -name '*.aab' | head -1)
-          gh release create "$TAG" "$APK" "$AAB" $PREREL \
+          ARGS=()
+          [ -n "$APK" ] && ARGS+=("$APK")
+          [ -n "$AAB" ] && ARGS+=("$AAB")
+          gh release create "$TAG" "${ARGS[@]}" $PREREL \
             --title "ArenaAIAgent Android $TAG" \
             --notes "Automatischer Android-Build $TAG (commit ${GITHUB_SHA:0:7})" \
             || echo "Release $TAG existiert bereits"
