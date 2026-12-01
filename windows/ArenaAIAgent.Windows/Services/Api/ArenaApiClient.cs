@@ -36,7 +36,7 @@ public sealed class ArenaApiClient
     public async Task<JsonDocument?> DeleteAsync(string path, CancellationToken ct = default)
         => await ReadAsync(await _http.DeleteAsync(path, ct), ct);
 
-    public async Task<Stream> StreamAsync(string path, CancellationToken ct = default)
+    public async Task<System.IO.Stream> StreamAsync(string path, CancellationToken ct = default)
     {
         var req = new HttpRequestMessage(HttpMethod.Get, path);
         req.Headers.Accept.ParseAdd("text/event-stream");

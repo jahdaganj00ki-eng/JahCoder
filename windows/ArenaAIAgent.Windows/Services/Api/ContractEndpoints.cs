@@ -42,7 +42,7 @@ public sealed class ContractEndpoints
     public Task<JsonDocument?> NotificationsRead(object body, CancellationToken ct = default) => _api.PostAsync("/api/notifications/inbox/read", body, ct);
     public Task<JsonDocument?> NotificationsDismiss(object body, CancellationToken ct = default) => _api.PostAsync("/api/notifications/inbox/dismiss", body, ct);
     public Task<JsonDocument?> NotificationsClear(CancellationToken ct = default) => _api.PostAsync("/api/notifications/inbox/clear", null, ct);
-    public Stream NotificationsEvents(CancellationToken ct = default) => _api.StreamAsync("/api/notifications/events", ct).GetAwaiter().GetResult();
+    public System.IO.Stream NotificationsEvents(CancellationToken ct = default) => _api.StreamAsync("/api/notifications/events", ct).GetAwaiter().GetResult();
     public Task<JsonDocument?> NotificationsSettings(CancellationToken ct = default) => _api.GetAsync("/api/notifications/settings", ct);
     public Task<JsonDocument?> NotificationsSettingsPut(object body, CancellationToken ct = default) => _api.PutAsync("/api/notifications/settings", body, ct);
 
